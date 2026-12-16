@@ -1,0 +1,35 @@
+# What a launch writes in this folder (the AST tools in ..\Tools work on it): session files, the cost log, the harness copies
+# of the skills, the defaults file, raw recordings. Only the GIFs and pages made from them are committed.
+.joint/
+.joint-cost/
+.claude/
+.agents/
+.pi/
+runJointLauncher.json
+JointCaptures/
+*.mkv
+*.mp4
+*.webm
+
+# The tools themselves never live here (they are in ..\Tools); ignored in case a copy lands here.
+csharp/
+runJoint*AST*
+*.exe
+
+
+# Active Testing: the skill and its runner are shared on request, never published here. They are staged into this folder for
+# recording and stay git-ignored: check `git ls-files` before every push.
+skills/
+CI/
+runVerifyLauncher*
+# The Verification index is published; only the media its pages link to (no old or unlinked recordings).
+!Verification/win64/media/*.mp4
+Verification/win64/media/hn-*
+Verification/win64/media/launcher-*-.mp4
+Verification/win64/media/launcher-*-.png
+Verification/win64/media/launcher-*-cost.*
+!media/tutorial/*
+.verify/
+# the launcher copy and its start script that the verify setup puts at the root (from ArshuTools CI/VerifiedRoot)
+runJointLauncher.bat
+runJointLauncher.cs

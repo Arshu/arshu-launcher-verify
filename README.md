@@ -6,13 +6,13 @@
 > implementation for proof and shape verification. It comes with no warranty (see the [MIT License](LICENSE)): use it at your
 > own risk.
 >
-> **Verification index:** [Verification/README.md](Verification/README.md) lists each verified launcher scenario with its result, date and screen recordings (GIF, video and screenshot) for claude, codex and pi on Windows 11. The tutorial recordings of the skill are under "See it run" below.
+> **Verification index:** [Verification/joint-launcher-verify.md](Verification/joint-launcher-verify.md) is the index of the skill itself. [Verification/README.md](Verification/README.md) lists each verified launcher scenario with its result, date and screen recordings (GIF, video and screenshot) for claude, codex and pi on Windows 11. The tutorial recordings of the skill are under "See it run" below.
 
 **Run test scenarios with your AI assistant and watch every step live, in real windows on your own desktop.** This is the
 Active Testing example skill for [Arshu Launcher](https://github.com/Arshu/ArshuLauncher), which opens a terminal
 (Claude Code, Codex or pi) and a shared browser side by side.
 
-**[Verification index](Verification/README.md)**: what it verified, with a recording of each scenario.
+**Verification index**: [of the skill itself](Verification/joint-launcher-verify.md), and [of what it verified](Verification/README.md), with a recording of each scenario.
 
 > **This repository is a showcase.** The skill and its scripts are not published here:
 > [ask for them by email](mailto:srid68@gmail.com?subject=joint-launcher-verify%20access).

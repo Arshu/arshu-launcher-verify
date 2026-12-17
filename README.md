@@ -1,12 +1,13 @@
 # joint-launcher-verify — Active Testing with Arshu Launcher
 
+<!-- disclaimer:start v=1 ai -->
 > [!WARNING]
-> **Fully vibe coded and verified.** This software was written entirely with an AI coding assistant, Claude. It has been
-> deterministically verified with screen recordings using the [C# Launcher](https://launcher.arshucs.com), with a backing Lean4
-> implementation for proof and shape verification. It comes with no warranty (see the [MIT License](LICENSE)): use it at your
-> own risk.
+> **Fully vibe engineered and verified.** This software was written entirely with an AI coding assistant, Claude, and verified in two ways. [Behaviour Verification](https://github.com/Arshu/ArshuLauncher/blob/main/Verification/METHODS.md#behaviour-verification) is the screen recordings made with the [C# Launcher](https://launcher.arshucs.com), listed in the Verification Index, and the tests that apply. [Structure Verification](https://github.com/Arshu/ArshuLauncher/blob/main/Verification/METHODS.md#structure-verification) is the shape, proof and function shape checks against a backing Lean4 implementation. It comes with no warranty (see the [MIT License](LICENSE)): use it at your own risk.
 >
-> **Verification index:** [Verification/joint-launcher-verify.md](Verification/joint-launcher-verify.md) is the index of the skill itself. [Verification/README.md](Verification/README.md) lists each verified launcher scenario with its result, date and screen recordings (GIF, video and screenshot) for claude, codex and pi on Windows 11. The tutorial recordings of the skill are under "See it run" below.
+> **Verification index:** [Verification/README.md](Verification/README.md) lists what was verified and its screen recordings.
+>
+> **Contributing:** code contributions are not accepted; see [Contributing](#contributing).
+<!-- disclaimer:end -->
 
 **Run test scenarios with your AI assistant and watch every step live, in real windows on your own desktop.** This is the
 Active Testing example skill for [Arshu Launcher](https://github.com/Arshu/ArshuLauncher), which opens a terminal
@@ -125,6 +126,23 @@ signed in.
   new options as you read.
 - **Active Learning** — [local-ai-learning](https://github.com/Arshu/LocalAI): a hands-on lesson the assistant
   teaches and checks on your own machine.
+
+<!-- contributing:start v=1 ai -->
+## Contributing
+
+This is a free and open source project under the [MIT License](LICENSE). You are free to use, share and change it, even in a paid service.
+
+**Code contributions are not accepted.** Only the maintainer changes this repository.
+
+If you want to change something:
+
+1. **Fork** the repository and make the change in your fork.
+2. Open an issue in this repository with a link to your fork, so others can find it. You can also use an issue to suggest a feature or report a problem.
+
+Your fork may be used as a reference when the maintainer works on the issue (you will be credited in the release notes), but it will not be merged as it is. Contributions written by an LLM without your own review are not welcome.
+
+Issues for bug fixes and fine-tuning are handled when time is available, so please be patient.
+<!-- contributing:end -->
 
 ## License
 

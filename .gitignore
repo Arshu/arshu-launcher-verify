@@ -1,19 +1,19 @@
 # What a launch writes in this folder (the AST tools in ..\Tools work on it): session files, the cost log, the harness copies
 # of the skills, the defaults file, raw recordings. Only the GIFs and pages made from them are committed.
-.joint/
-.joint-cost/
+.arshu/
+.arshu-cost/
 .claude/
 .agents/
 .pi/
-runJointLauncher.json
-JointCaptures/
+runArshuLauncher.json
+ArshuCaptures/
 *.mkv
 *.mp4
 *.webm
 
 # The tools themselves never live here (they are in ..\Tools); ignored in case a copy lands here.
 csharp/
-runJoint*AST*
+runArshu*AST*
 *.exe
 
 
@@ -31,5 +31,5 @@ Verification/win64/media/launcher-*-cost.*
 !media/tutorial/*
 .verify/
 # the launcher copy and its start script that the verify setup puts at the root (from ArshuTools CI/VerifiedRoot)
-runJointLauncher.bat
-runJointLauncher.cs
+runArshuLauncher.bat
+runArshuLauncher.cs

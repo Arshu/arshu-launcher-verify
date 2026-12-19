@@ -29,6 +29,10 @@ assistant runs and reports, and neither of you has to take a pass on trust.
 
 ## See it run
 
+![Asking the assistant to open the verify page, which it fills in with the cost group and stops before Run](assets/verify-page.gif)
+
+*The assistant opens the verify page in the shared browser and ticks the cost group. The command line is filled in and **Run** is left for you to press. The run itself is not shown yet.*
+
 ### 1. Open the test page
 
 The assistant starts a small local server and opens its page in the shared browser. The page builds the runner's command line from the runner's own option list, so it cannot offer an option the runner does not take.

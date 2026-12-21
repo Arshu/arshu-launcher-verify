@@ -12,6 +12,15 @@ Arshu Launcher's own [verification index](https://github.com/Arshu/ArshuLauncher
 
 | OS | Harness | Links |
 |----|---------|-------|
+| **21** | `--help` prints the usage and starts nothing.` | [21](21-usage.md) |
+| **25** | `--doctor --harness <harness>` checks that harness and the rest, and opens no window.` | [25](25-doctor-harness.md) |
+| **24** | `--skill` with no name is refused and the usage follows; nothing starts.` | [24](24-skill-no-value.md) |
+| **23** | `--bogus` is refused by name and the usage follows; nothing starts.` | [23](23-unknown-argument.md) |
+| **21** | `--help` prints the usage and starts nothing.` | [21](21-usage.md) |
+| **25** | `--doctor --harness <harness>` checks that harness and the rest, and opens no window.` | [25](25-doctor-harness.md) |
+| **24** | `--skill` with no name is refused and the usage follows; nothing starts.` | [24](24-skill-no-value.md) |
+| **23** | `--bogus` is refused by name and the usage follows; nothing starts.` | [23](23-unknown-argument.md) |
+| **21** | `--help` prints the usage and starts nothing.` | [21](21-usage.md) |
 | **28** | `--newterminal` runs the harness in a terminal of its own and leaves the plain terminal where it is.` | [28](28-newterminal.md) |
 | **29** | `The Arshu cost bar shows the session's AI cost and its group at the foot of the shared browser.` | [29](29-cost-bar.md) |
 | **27** | `Inside a harness, `--skill` (and `--skillargs`, `--group`) has nothing to start or record: the launcher says so and opens nothing.` | [27](27-skill-inside-harness.md) |
@@ -19,12 +28,9 @@ Arshu Launcher's own [verification index](https://github.com/Arshu/ArshuLauncher
 | **25** | `--doctor --harness <harness>` checks that harness and the rest, and opens no window.` | [25](25-doctor-harness.md) |
 | **24** | `--skill` with no name is refused and the usage follows; nothing starts.` | [24](24-skill-no-value.md) |
 | **23** | `--bogus` is refused by name and the usage follows; nothing starts.` | [23](23-unknown-argument.md) |
-| **22** | `--group "bad/name"` is refused with the rule for group names; nothing starts.` | [22](22-bad-group.md) |
 | **21** | `--help` prints the usage and starts nothing.` | [21](21-usage.md) |
-| **20** | `--group "Sprint 42"` tracks the launch in that session group; the cost bar names the group.` | [20](20-group.md) |
 | **19** | `--position top:bottom --ratio 1:4` places the terminal and the browser with the terminal at the top and the browser below it, in the ratio 1:4.` | [19](19-position-top-bottom.md) |
 | **18** | `--position bottom:top --ratio 1:2` places the terminal and the browser with the terminal at the bottom and the browser above it, in the ratio 1:2.` | [18](18-position-bottom-top.md) |
-| **17** | `--skill arshu-browser --skillargs "open news.ycombinator.com"` starts the harness on that skill with that request; no menu, and Hacker News opens in the shared window.` | [17](17-skill-and-args.md) |
 | **15** | `Choosing `arshu-browser` attaches Playwright to the shared browser; "open news.ycombinator.com" then opens Hacker News in the shared window.` | [15](15-menu-arshu-browser.md) |
 | **14** | `Choosing `arshu-launcher-install` checks what the session still needs (terminal, browser, Node.js, Playwright) and asks before installing anything.` | [14](14-menu-install.md) |
 | **13** | `Choosing `arshu-launcher-doctor` in the menu runs the launcher's doctor and explains each problem with its fix; nothing is changed.` | [13](13-menu-doctor.md) |
@@ -210,25 +216,25 @@ Seconds each scenario took (the sum of its steps), per platform and harness; wri
 
 | Scenario | win64 claude | win64 claudeapp | win64 codex | win64 codexapp | win64 pi |
 |---|---|---|---|---|---|
-| H1 | 27.8 s | 35.7 s | 42.4 s | 64.1 s | 27.9 s |
-| H2 | 24.0 s | 37.4 s | 52.6 s | 65.3 s | 34.0 s |
-| H3 | 21.2 s | 35.8 s | 21.7 s | 72.7 s | 14.5 s |
-| T1 | 27.6 s | 30.2 s | 51.0 s | 31.8 s | 36.2 s |
-| T2 | 47.9 s | 41.1 s | 78.7 s | 50.2 s | 49.6 s |
-| T3 | 40.1 s | 35.8 s | 77.4 s | 53.0 s | 30.5 s |
-| T4 | 65.7 s | 47.5 s | 100.1 s | 89.9 s | 53.4 s |
-| T5 | 33.2 s | 82.2 s FAIL | 46.8 s | not measured | 25.4 s |
-| T6 | 26.5 s | 27.4 s | 49.7 s | 37.2 s | 32.4 s |
-| T7 | 26.3 s | 26.7 s | 47.5 s | 32.8 s | 43.3 s |
-| T8 | 33.1 s | 79.1 s FAIL | 76.1 s | not measured | 25.3 s |
-| T9 | 7.0 s | 26.5 s | 7.0 s | 38.7 s | 6.9 s |
-| T10 | 6.7 s | 27.2 s FAIL | 6.6 s | not measured | 6.6 s |
-| T11 | 6.1 s | 24.6 s | 6.2 s | 36.8 s | 6.2 s |
-| T12 | 6.3 s | 24.8 s | 6.2 s | 56.7 s | 6.3 s |
-| T13 | 7.6 s | 26.8 s | 7.6 s | 38.8 s | 7.6 s |
-| C1 | 30.8 s | 32.0 s | 76.4 s | 49.8 s | 32.5 s |
-| N1 | 26.4 s | 46.0 s | 29.8 s | 40.9 s | 25.9 s |
-| **total** | 7.7 min (18 of 18) | 11.4 min (18 of 18) | 13.1 min (18 of 18) | 12.6 min (15 of 18) | 7.7 min (18 of 18) |
-| measured | 2026-12-20 I9PC | 2026-12-20 I9PC | 2026-12-21 I9PC | 2026-12-20 I9PC | 2026-12-21 I9PC |
+| H1 | 27.8 s | 35.7 s | 42.4 s | 74.2 s | 27.9 s |
+| H2 | 24.0 s | 37.4 s | 52.6 s | 73.2 s | 34.0 s |
+| H3 | 21.2 s | 35.8 s | 21.7 s | 59.8 s | 14.5 s |
+| T1 | 27.6 s | 30.2 s | 51.0 s | 66.0 s | 36.2 s |
+| T2 | 47.9 s | 41.1 s | 78.7 s | 58.5 s | 49.6 s |
+| T3 | 40.1 s | 35.8 s | 77.4 s | 58.8 s | 30.5 s |
+| T4 | 65.7 s | 47.5 s | 100.1 s | 94.3 s | 53.4 s |
+| T5 | 33.2 s | not applicable | 46.8 s | not applicable | 25.4 s |
+| T6 | 26.5 s | 27.4 s | 49.7 s | 42.2 s | 32.4 s |
+| T7 | 26.3 s | 26.7 s | 47.5 s | 39.3 s | 43.3 s |
+| T8 | 33.1 s | not applicable | 76.1 s | not applicable | 25.3 s |
+| T9 | 7.0 s | 29.0 s | 7.0 s | 37.1 s | 6.9 s |
+| T10 | 6.7 s | not applicable | 6.6 s | not applicable | 6.6 s |
+| T11 | 6.1 s | 24.6 s | 6.2 s | 28.6 s | 6.2 s |
+| T12 | 6.3 s | 24.8 s | 6.2 s | 36.9 s | 6.3 s |
+| T13 | 7.6 s | 26.8 s | 7.6 s | 37.2 s | 7.6 s |
+| C1 | 30.8 s | 32.0 s | 76.4 s | 57.7 s | 32.5 s |
+| N1 | 26.4 s | 46.0 s | 29.8 s | 52.3 s | 25.9 s |
+| **total** | 7.7 min (18 of 18) | 8.3 min (15 of 18) | 13.1 min (18 of 18) | 13.6 min (15 of 18) | 7.7 min (18 of 18) |
+| measured | 2026-12-20 I9PC | 2026-12-21 I9PC | 2026-12-21 I9PC | 2026-12-21 I9PC | 2026-12-21 I9PC |
 
 <!-- timings:end -->

@@ -15,6 +15,8 @@
 Active Testing example skill for [Arshu Launcher](https://github.com/Arshu/ArshuLauncher), which opens a terminal
 (Claude Code, Codex or pi) and a shared browser side by side.
 
+**Website**: [launcherverify.arshucs.com](https://launcherverify.arshucs.com/), with what the skill does and how to get it.
+
 **Verification index**: [of the skill itself](Verification/arshu-launcher-verify.md), and [of what it verified](Verification/README.md); the recordings are being re-made.
 
 > **This repository is a showcase.** The skill and its scripts are not published here:

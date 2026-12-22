@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>arshu-launcher-verify: test on your own desktop with your AI assistant</title>
+<meta name="description" content="Run test scenarios with your AI assistant and watch every step in real windows, with measured results, recordings and a report. The skill is shared by email.">
+<link rel="canonical" href="https://launcherverify.arshucs.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="arshu-launcher-verify: test on your own desktop with your AI assistant">
+<meta property="og:description" content="Run test scenarios with your AI assistant and watch every step in real windows, with measured results, recordings and a report. The skill is shared by email.">
+<meta property="og:url" content="https://launcherverify.arshucs.com/">
+<meta property="og:image" content="https://launcherverify.arshucs.com/assets/verify-page.gif">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f766e'/%3E%3Cpath d='M8 17l5 5 11-12' stroke='%23fff' stroke-width='3.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #f7f8fa; --surface: #ffffff; --ink: #16202c; --muted: #5b6775; --line: #dfe4ea;
+    --accent: #0f766e; --accent-ink: #ffffff; --code: #eef1f5; --radius: 12px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0f141a; --surface: #161d25; --ink: #e8edf3; --muted: #9aa7b5; --line: #26303b; --accent: #2dd4bf; --accent-ink: #04201d; --code: #1d2630; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  a { color: var(--accent); }
+  code { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-size: .9em; background: var(--code); padding: .1em .35em; border-radius: 5px; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+  header { padding: 56px 0 28px; }
+  .kicker { text-transform: uppercase; letter-spacing: .08em; font-size: 13px; font-weight: 600; color: var(--accent); margin: 0 0 8px; }
+  h1 { font-size: clamp(30px, 4.6vw, 46px); line-height: 1.15; margin: 0 0 14px; text-wrap: balance; }
+  .lead { font-size: 19px; color: var(--muted); max-width: 46em; margin: 0 0 24px; }
+  .row { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-block; padding: 11px 20px; border-radius: 10px; background: var(--accent); color: var(--accent-ink); font-weight: 600; text-decoration: none; }
+  .btn.alt { background: transparent; color: var(--accent); border: 1.5px solid var(--accent); }
+  .hero { margin: 28px 0 0; }
+  h2 { font-size: 26px; margin: 44px 0 6px; }
+  .note { color: var(--muted); margin: 0 0 18px; max-width: 52em; }
+  .small { color: var(--muted); font-size: 14px; margin: -8px 0 18px; max-width: 60em; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin: 18px 0 0; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; }
+  .card h3 { margin: 0 0 4px; font-size: 17px; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+  figure { margin: 0 0 30px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+  figure img { display: block; width: 100%; height: auto; background: #fff; }
+  figcaption { padding: 12px 18px; font-size: 15px; color: var(--muted); border-top: 1px solid var(--line); }
+  figcaption strong { color: var(--ink); }
+  pre.cmd { margin: 0 0 12px; padding: 14px 16px; overflow-x: auto; background: var(--code); border: 1px solid var(--line); border-radius: var(--radius); font-size: 14px; line-height: 1.5; }
+  pre.cmd code { background: none; padding: 0; }
+  h3.sub { font-size: 18px; margin: 22px 0 6px; }
+  details.group { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); margin: 0 0 12px; }
+  details.group > summary { cursor: pointer; padding: 12px 18px; }
+  details.group > summary span { color: var(--muted); }
+  details.group[open] > summary { border-bottom: 1px solid var(--line); }
+  details.group figure { margin: 16px; }
+  @media (max-width: 600px) {
+    header { padding: 32px 0 20px; }
+    .lead { font-size: 17px; }
+    details.group > summary { padding: 12px 14px; }
+    details.group figure { margin: 10px; }
+    figcaption { padding: 10px 12px; }
+    pre.cmd { font-size: 12.5px; }
+  }
+  footer { border-top: 1px solid var(--line); margin-top: 40px; padding: 22px 0 40px; color: var(--muted); font-size: 14px; }
+  table { border-collapse: collapse; width: 100%; background: var(--surface); font-size: 15px; }
+  th, td { border: 1px solid var(--line); padding: 7px 12px; text-align: left; vertical-align: top; }
+  .scroll { overflow-x: auto; }
+  ol.steps li { margin: 0 0 8px; }
+</style>
+</head>
+<body>
+<header class="wrap">
+  <p class="kicker">Active Testing &middot; a skill for Arshu Launcher</p>
+  <h1>Test on your own desktop, and watch every step</h1>
+  <p class="lead">Ask your AI assistant to verify Arshu Launcher. It opens a test page in a browser you share, you choose the scenarios and press Run, and you watch them happen in real windows.</p>
+  <div class="row">
+    <a class="btn" href="#get-it">Get the skill</a>
+    <a class="btn alt" href="#see-it-run">See it run</a>
+    <a class="btn alt" href="https://github.com/Arshu/arshu-launcher-verify">Repository on GitHub</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section>
+    <h2>Why use it</h2>
+    <div class="cards">
+      <div class="card"><h3>You see what happened</h3><p>A launcher that moves windows, starts assistants and drives a browser cannot be checked by unit tests alone. Each scenario runs in real windows on your desktop.</p></div>
+      <div class="card"><h3>Measured, not assumed</h3><p>The end state is read back: the session file, the DevTools port, the window positions and what each window shows.</p></div>
+      <div class="card"><h3>Proof you can replay</h3><p>A run keeps a recording, screenshots, live steps and a report. NOT RUN is never counted as a pass.</p></div>
+      <div class="card"><h3>You stay in control</h3><p>The assistant opens the test page and fills in your choices. You press Run, not the assistant.</p></div>
+      <div class="card"><h3>Choose your scope</h3><p>Pick the assistants, then groups or single scenarios. Retry the failed ones, stop after failures or slow it down.</p></div>
+      <div class="card"><h3>Nothing published by itself</h3><p>It tests the published Launcher on your own machine, one run at a time, and never changes the launcher or the runner to make a scenario pass.</p></div>
+    </div>
+  </section>
+
+  <section id="see-it-run">
+    <h2>See it run</h2>
+    <p class="note">The assistant opens the verify page in the shared browser and ticks the cost group. The command line is filled in and Run is left for you to press. The run itself is not shown here.</p>
+    <p><img src="assets/verify-page.gif" alt="A recording of the assistant opening the verify page, which it fills in with the cost group and stops before Run" style="display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)" loading="lazy"></p>
+  </section>
+
+  <section>
+    <h2>A run, step by step</h2>
+    <ol class="steps">
+      <li><strong>Open the test page.</strong> The assistant starts a small local server and opens its page. The page offers only the options the runner takes.</li>
+      <li><strong>Choose what to test.</strong> Tick the assistants, then test groups or single scenarios.</li>
+      <li><strong>Press Run.</strong> A page of its own opens for the run.</li>
+      <li><strong>Watch it.</strong> Real terminals and a browser open on your desktop. Keep your hands off the mouse and keyboard while it runs.</li>
+      <li><strong>Read the results.</strong> PASS, FAIL and NOT RUN for each scenario, with the time taken and screenshots.</li>
+      <li><strong>Replay and report.</strong> Play the recording and keep the report.</li>
+      <li><strong>Run again.</strong> Re-run the failed and unfinished scenarios from the runs table.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>What a run checks</h2>
+    <p class="note">18 scenarios, each run once for every assistant you tick. What has been run, and when, is in the <a href="https://github.com/Arshu/arshu-launcher-verify/blob/main/Verification/README.md">Verification index</a>. The recorded runs so far are on Windows.</p>
+    <div class="scroll"><table>
+      <tr><th>Scenario</th><th>Group</th><th>What it verifies</th></tr>
+      <tr><td>H1, H2</td><td>harness</td><td>Started from inside an assistant, and naming another one from inside it</td></tr>
+      <tr><td>H3</td><td>desktop</td><td>A skill named inside an assistant is refused</td></tr>
+      <tr><td>T1 to T4</td><td>terminal</td><td>Start without a skill, then the menu: doctor, install, Arshu browser</td></tr>
+      <tr><td>T5</td><td>terminal</td><td>A skill and its arguments on the command line</td></tr>
+      <tr><td>T6, T7</td><td>terminal</td><td>Window layout: terminal below or above the browser</td></tr>
+      <tr><td>T8, C1</td><td>terminal, cost</td><td>A session group, named by the cost bar in the browser</td></tr>
+      <tr><td>T9 to T12</td><td>terminal</td><td>Help, and the refusal of a bad group name, an unknown option and a missing value</td></tr>
+      <tr><td>T13</td><td>terminal</td><td>The doctor for one assistant</td></tr>
+      <tr><td>N1</td><td>desktop</td><td><code>--newterminal</code> opens a terminal of its own</td></tr>
+    </table></div>
+  </section>
+
+  <section id="get-it">
+    <h2>Get the skill</h2>
+    <p class="note">The skill and its scripts are not published. They are shared on request, by email.</p>
+    <ol class="steps">
+      <li><strong>Get Arshu Launcher.</strong> Paste the <a href="https://launcher.arshucs.com/docs/INSTALL-WITH-CLAUDE.html">install text</a> into your assistant. You need .NET 10, Node.js 20 or newer, Chrome or Edge, and Claude Code, Codex or pi (or the Claude or Codex desktop app), signed in.</li>
+      <li><strong>Ask for the skill.</strong> Say which platform you run on and what you would like to test.</li>
+      <li><strong>Receive it.</strong> You get a zip file and its SHA-256 by mail.</li>
+      <li><strong>Import it.</strong> On the launcher's first page, under <strong>Share a Skill</strong>, enter the zip's full path and the SHA-256, press <strong>Import</strong> and confirm. If there is no such block, download the current launcher first.</li>
+    </ol>
+    <div class="row"><a class="btn" href="mailto:srid68@gmail.com?subject=arshu-launcher-verify%20access">Email to ask for access</a></div>
+  </section>
+
+  <section>
+    <h2>Part of Arshu Launcher</h2>
+    <p class="note"><a href="https://launcher.arshucs.com">Arshu Launcher</a> opens your assistant next to a browser you share. This skill is its <strong>Active Testing</strong> example.</p>
+    <div class="cards">
+      <div class="card"><h3>Active Testing</h3><p>Run test scenarios and watch every step live. You are here.</p></div>
+      <div class="card"><h3>Active Learning</h3><p>A hands-on lesson your assistant teaches and checks on your own PC. <a href="https://localai.arshucs.com">Local AI Learning</a></p></div>
+      <div class="card"><h3>Active Browsing</h3><p>Browse a site together, with new options on the page as you read. <a href="https://hackernews.arshucs.com">arshu-hackernews</a></p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Before you rely on it</h2>
+    <p class="note">This software was written entirely with an AI coding assistant, Claude. It comes with no warranty (see the <a href="https://launcher.arshucs.com/license.html">0BSD License</a>): use it at your own risk. Verified means it passed the checks we wrote, on the dates shown; a requirement or a check may be missing or wrong. Read the <a href="https://launcher.arshucs.com/Verification/verification-report.html">verification report</a>.</p>
+  </section>
+</main>
+<footer class="wrap">
+  <p>By Sridharan Srinivasan. This page, the README and the recordings are under the 0BSD License; the skill is shared on request. <a href="https://github.com/Arshu/arshu-launcher-verify">Repository on GitHub</a>.</p>
+</footer>
+</body>
+</html>

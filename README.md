@@ -13,7 +13,7 @@
 
 **Run test scenarios with your AI assistant and watch every step live, in real windows on your own desktop.** This is the
 Active Testing example skill for [Arshu Launcher](https://github.com/Arshu/ArshuLauncher), which opens a terminal
-(Claude Code, Codex or pi) and a shared browser side by side.
+(Claude Code, Codex or pi, or the Claude or Codex desktop app) and a shared browser side by side.
 
 **Website**: [launcherverify.arshucs.com](https://launcherverify.arshucs.com/), with what the skill does and how to get it.
 
@@ -102,7 +102,9 @@ The runs table keeps each run, with **Re-run** for its failed and unfinished sce
 
 ## Latest result
 
-The earlier results were from the launcher before it was renamed Arshu and before it worked inside Claude Desktop and Codex Desktop, so they were removed with their recordings. The scenarios are being run again with the current launcher, mainly in Claude Desktop; nothing is claimed until a scenario has been run again.
+The scenarios were run again on 20 and 21 December 2026, on Windows, in Claude Code, Claude Desktop, Codex, Codex Desktop and pi.
+Their pages and recordings are in the [verification index](Verification/README.md): a scenario lists an assistant only when every
+step passed. Some scenarios do not apply to the two desktop apps.
 
 Arshu Launcher's own [verification index](https://github.com/Arshu/ArshuLauncher/blob/main/Verification/README.md) covers
 the launcher's own reports.

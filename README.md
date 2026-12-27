@@ -19,7 +19,8 @@ Active Testing example skill for [Arshu Launcher](https://github.com/Arshu/Arshu
 
 **Verification index**: [of the skill itself](Verification/arshu-launcher-verify.md), and [of what it verified](Verification/README.md); the recordings are being re-made.
 
-> **The skill is a free download** and is in this repository: see [Get the skill](#get-the-skill).
+> **This repository is a showcase.** The skill and its scripts are not published here:
+> [ask for them by email](mailto:srid68@gmail.com?subject=arshu-launcher-verify%20access).
 
 ## What the skill is for
 
@@ -30,9 +31,9 @@ assistant runs and reports, and neither of you has to take a pass on trust.
 
 ## See it run
 
-![Asking the assistant to open the verify page, which it fills in with the cost group and stops before Run](assets/verify-page.gif)
+![A recording of the desktop: a terminal and the shared browser are placed side by side and the assistant starts](assets/verify-page.gif)
 
-*The assistant opens the verify page in the shared browser and ticks the cost group. The command line is filled in and **Run** is left for you to press. The run itself is not shown yet.*
+*Arshu Launcher starting: the terminal moves aside, the assistant starts in it and the shared browser opens beside it. The skill's walkthrough records this itself.*
 
 ### 1. Open the test page
 
@@ -115,23 +116,9 @@ never changes the launcher or the runner to make a scenario pass, and publishes 
 
 ## Get the skill
 
-It needs Windows, .NET 10, Node.js 20+ and Claude Code, Codex or pi, signed in. In an empty folder, in PowerShell:
-
-```
-irm https://raw.githubusercontent.com/Arshu/arshu-launcher-verify/main/runArshuLauncherVerify.cs -OutFile runArshuLauncherVerify.cs; dotnet run runArshuLauncherVerify.cs
-```
-
-It puts everything in `AIWork` in your user folder (pass `codex` or `pi` to use that assistant). From a clone, double-click
-`runArshuLauncherVerify.bat`. To run the two steps yourself instead:
-
-```
-iwr https://raw.githubusercontent.com/Arshu/ArshuLauncher/main/csharp/Tools/ArshuLauncher/runArshuLauncher.cs -OutFile runArshuLauncher.cs
-dotnet run runArshuLauncher.cs -- --harness claude --skill arshu-launcher-verify --newterminal
-```
-
-The launcher downloads the skill from `skills/arshu-launcher-verify/` here and checks every file. The scenarios open real terminals and a
-browser on your desktop and use your assistant's tokens: keep your hands off the mouse and keyboard while one runs. The files in `skills/`
-are generated; issues are welcome, edits to them are not taken.
+[Email to ask for access](mailto:srid68@gmail.com?subject=arshu-launcher-verify%20access): say which platform you run on and
+what you would like to test. It needs Arshu Launcher, .NET 10, Node.js 20+ and at least one of Claude Code, Codex or pi,
+signed in.
 
 ## The other two examples
 
@@ -159,4 +146,4 @@ Issues for bug fixes and fine-tuning are handled when time is available, so plea
 
 ## License
 
-The skill, this README and the recordings are under the [0BSD License](LICENSE) © 2026 Sridharan Srinivasan.
+This README and the recordings are under the [0BSD License](LICENSE) © 2026 Sridharan Srinivasan. The skill is shared on request.

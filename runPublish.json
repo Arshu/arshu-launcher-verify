@@ -1,14 +1,13 @@
 {
-  "work": ".verify/record",
   "gifCompare": {
     "note": "A gif counts as changed when its size differs, or when the mean grey difference (0-255) of `samples` evenly spaced frames, each shrunk to 96x54, is at least `threshold`. A byte difference alone is not a change: every re-recording differs in bytes.",
     "threshold": 10,
     "samples": 8
   },
   "website": {
-    "part": "W02",
+    "part": "launcher-claude-01-opens",
     "gif": "assets/verify-page.gif",
-    "caption": "The verify page in the shared browser: a whole test group or single scenarios are ticked, and Run is offered only then. The skill records this itself.",
-    "alt": "A recording of the verify page: test groups and scenarios are ticked and the command line follows"
+    "caption": "Arshu Launcher starting: the terminal moves aside, the assistant starts in it and the shared browser opens beside it. The skill's walkthrough records this itself.",
+    "alt": "A recording of the desktop: a terminal and the shared browser are placed side by side and the assistant starts"
   }
 }

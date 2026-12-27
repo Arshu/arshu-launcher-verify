@@ -17,10 +17,9 @@ runArshu*AST*
 *.exe
 
 
-# Active Testing: the downloadable skill is skills/arshu-launcher-verify/ (owner 2026-12-27), written by ArshuTools' CI/runToolsRelease.cs
-# --skill-repo; never edit it here. The runner copied into this folder for a run, and every other skill, stay git-ignored.
-skills/*
-!skills/arshu-launcher-verify/
+# Active Testing: the skill and its runner are shared on request, never published here (owner 2026-12-27). ArshuTools' release writes
+# them into skills/ for recording and publishing, where they stay git-ignored: check `git ls-files` before every push.
+skills/
 CI/
 runVerifyLauncher*
 # The Verification index is published; only the media its pages link to (no old or unlinked recordings).
@@ -41,5 +40,3 @@ JointCaptures/
 .joint-cost/
 runJoint*
 
-# last, so that no rule above drops a file of the downloadable skill (its runner/CI/ matched CI/)
-!skills/arshu-launcher-verify/**

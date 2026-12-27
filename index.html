@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>arshu-launcher-verify: test on your own desktop with your AI assistant</title>
-<meta name="description" content="Run test scenarios with your AI assistant and watch every step in real windows, with measured results, recordings and a report. The skill is a free download.">
+<meta name="description" content="Run test scenarios with your AI assistant and watch every step in real windows, with measured results, recordings and a report. The skill is shared by email.">
 <link rel="canonical" href="https://launcherverify.arshucs.com/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="arshu-launcher-verify: test on your own desktop with your AI assistant">
-<meta property="og:description" content="Run test scenarios with your AI assistant and watch every step in real windows, with measured results, recordings and a report. The skill is a free download.">
+<meta property="og:description" content="Run test scenarios with your AI assistant and watch every step in real windows, with measured results, recordings and a report. The skill is shared by email.">
 <meta property="og:url" content="https://launcherverify.arshucs.com/">
 <meta property="og:image" content="https://launcherverify.arshucs.com/assets/verify-page.gif">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f766e'/%3E%3Cpath d='M8 17l5 5 11-12' stroke='%23fff' stroke-width='3.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
@@ -100,8 +100,8 @@
 
   <section id="see-it-run">
     <h2>See it run</h2>
-    <p class="note">The assistant opens the verify page in the shared browser and ticks the cost group. The command line is filled in and Run is left for you to press. The run itself is not shown here.</p>
-    <p><img src="assets/verify-page.gif" alt="A recording of the assistant opening the verify page, which it fills in with the cost group and stops before Run" style="display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)" loading="lazy"></p>
+    <p class="note">Arshu Launcher starting: the terminal moves aside, the assistant starts in it and the shared browser opens beside it. The skill's walkthrough records this itself. (9 s, 300 KB)</p>
+    <p><img src="assets/verify-page.gif" alt="A recording of the desktop: a terminal and the shared browser are placed side by side and the assistant starts" style="display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)" loading="lazy"></p>
   </section>
 
   <section>
@@ -136,10 +136,14 @@
 
   <section id="get-it">
     <h2>Get the skill</h2>
-    <p class="note">The skill is a free download. You need Windows, .NET 10, Node.js 20 or newer, Chrome or Edge, and Claude Code, Codex or pi, signed in. In an empty folder, in PowerShell:</p>
-    <pre class="cmd"><code>iwr https://raw.githubusercontent.com/Arshu/ArshuLauncher/main/csharp/Tools/ArshuLauncher/runArshuLauncher.cs -OutFile runArshuLauncher.cs
-dotnet run runArshuLauncher.cs -- --harness claude --skill arshu-launcher-verify --newterminal</code></pre>
-    <p class="note">The scenarios open real terminals and a browser on your desktop and use your assistant's tokens: keep your hands off the mouse and keyboard while one runs. The skill's files are in <a href="https://github.com/Arshu/arshu-launcher-verify/tree/main/skills/arshu-launcher-verify">the repository</a>.</p>
+    <p class="note">The skill and its scripts are not published. They are shared on request, by email.</p>
+    <ol class="steps">
+      <li><strong>Get Arshu Launcher.</strong> Paste the <a href="https://launcher.arshucs.com/docs/INSTALL-WITH-CLAUDE.html">install text</a> into your assistant. You need .NET 10, Node.js 20 or newer, Chrome or Edge, and Claude Code, Codex or pi (or the Claude or Codex desktop app), signed in.</li>
+      <li><strong>Ask for the skill.</strong> Say which platform you run on and what you would like to test.</li>
+      <li><strong>Receive it.</strong> You get a zip file and its SHA-256 by mail.</li>
+      <li><strong>Import it.</strong> On the launcher's first page, under <strong>Share a Skill</strong>, enter the zip's full path and the SHA-256, press <strong>Import</strong> and confirm. If there is no such block, download the current launcher first.</li>
+    </ol>
+    <div class="row"><a class="btn" href="mailto:srid68@gmail.com?subject=arshu-launcher-verify%20access">Email to ask for access</a></div>
   </section>
 
   <section>
@@ -168,7 +172,7 @@ dotnet run runArshuLauncher.cs -- --harness claude --skill arshu-launcher-verify
 <!-- contributing:end -->
 </section>
 <footer class="wrap">
-  <p>By Sridharan Srinivasan. The skill, this page, the README and the recordings are under the 0BSD License. <a href="https://github.com/Arshu/arshu-launcher-verify">Repository on GitHub</a>.</p>
+  <p>By Sridharan Srinivasan. This page, the README and the recordings are under the 0BSD License; the skill is shared on request. <a href="https://github.com/Arshu/arshu-launcher-verify">Repository on GitHub</a>.</p>
 </footer>
 </body>
 </html>

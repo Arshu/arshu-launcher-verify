@@ -1,11 +1,11 @@
 #:property PublishAot=false
 #:property JsonSerializerIsReflectionEnabledByDefault=true
-// For the author of this repository: prepares the folder the recordings are made in, and copies them into what GitHub and the website show.
-//   runPublish.bat --setup          the work folder of runPublish.json: the published launcher, the skill and a copy of Verification/
-//   runPublish.bat [--force]        after Record Walkthrough and Record Verification: copies what is new
-// The website gif gets the walkthrough part named in runPublish.json. Verification/ gets the files the runner wrote in the work folder.
-// Every run records the screen again, so bytes always differ: a recording is taken only when its picture changed (gif compare,
-// runPublish.json), a page only when its text changed beside the dates. Nothing is deleted, committed or pushed. Needs ffmpeg and ffprobe.
+// For the author of this repository: the recordings are made in this folder, and this copies them into what GitHub and the website show.
+//   runPublish.bat [--force]        after Record Walkthrough and Record Basic or Full Verification
+// The website gif gets the walkthrough part named in runPublish.json (ArshuCaptures/lv-walkthrough). Verification/ gets the files the
+// runs wrote (ArshuCaptures/lv-verify). Every run records the screen again, so bytes always differ: a recording is taken only when its
+// picture changed (gif compare, runPublish.json), a page only when its text changed beside the dates. Nothing is deleted, committed or
+// pushed. Needs ffmpeg and ffprobe.
 using System.Diagnostics;
 using System.Globalization;
 using System.Runtime.CompilerServices;
@@ -16,15 +16,13 @@ using System.Text.RegularExpressions;
 static string Here([CallerFilePath] string file = "") => Path.GetDirectoryName(file)!;
 string repo = Here();
 var config = JsonNode.Parse(File.ReadAllText(Path.Combine(repo, "runPublish.json")))!;
-string work = Path.GetFullPath(Path.Combine(repo, (string)config["work"]!));
 int samples = (int)config["gifCompare"]!["samples"]!;
 double threshold = (double)config["gifCompare"]!["threshold"]!;
 bool force = args.Length == 1 && args[0] == "--force";
-if (args.Length == 1 && args[0] == "--setup") return Setup();
-if (args.Length > 0 && !force) return Stop("usage: runPublish [--setup | --force]");
+if (args.Length > 0 && !force) return Stop("usage: runPublish [--force]");
 
 string os = OperatingSystem.IsWindows() ? "win64" : OperatingSystem.IsMacOS() ? "osxarm64" : "linux64";
-string walk = Path.Combine(work, "ArshuCaptures", "lv-walkthrough"), run = Path.Combine(work, "Verification"), target = Path.Combine(repo, "Verification");
+string walk = Path.Combine(repo, "ArshuCaptures", "lv-walkthrough"), run = Path.Combine(repo, "ArshuCaptures", "lv-verify"), target = Path.Combine(repo, "Verification");
 
 // ---- everything is checked before anything is written ----
 if (!File.Exists(Path.Combine(walk, "results.json"))) return Stop($"no walkthrough in {walk}");
@@ -34,11 +32,11 @@ string part = (string)config["website"]!["part"]!;
 string fresh = Path.Combine(walk, os, "media", part + ".gif");
 if (!File.Exists(fresh)) return Stop($"the walkthrough has no recording {part}");
 string timings = Path.Combine(run, os, "timings.json"), published = Path.Combine(target, os, "timings.json");
-if (!File.Exists(timings)) return Stop($"no verification in {run} (run --setup, then Record Verification)");
+if (!File.Exists(timings)) return Stop($"no verification results in {run}: press Record Basic or Full Verification");
 JsonObject now = JsonNode.Parse(File.ReadAllText(timings))!.AsObject();
 JsonObject before = File.Exists(published) ? JsonNode.Parse(File.ReadAllText(published))!.AsObject() : new JsonObject();
 var lost = before.Select(h => h.Key).Where(h => now[h] is null).ToList();
-if (lost.Count > 0) return Stop($"the work folder has no results for {string.Join(", ", lost)}: it was not seeded from Verification/ (--setup)");
+if (lost.Count > 0) return Stop($"the new results have nothing for {string.Join(", ", lost)}, which Verification/ has");
 var failed = now.SelectMany(h => h.Value!.AsObject().Where(s => !(bool)s.Value!["pass"]!).Select(s => $"{h.Key} {s.Key}")).ToList();
 if (failed.Count > 0) return Stop("these scenarios did not pass: " + string.Join(", ", failed));
 var leaks = Directory.GetFiles(run, "*.md", SearchOption.AllDirectories).Where(f => Regex.IsMatch(File.ReadAllText(f), @"\b[A-Za-z]:\\Users\\|/Users/[a-z]|/home/[a-z]")).ToList();
@@ -93,38 +91,6 @@ Console.WriteLine(written.Count == 0 ? "nothing new: the published recordings an
 return 0;
 
 // ------------------------------------------------------------------------------------------------------------------------------------
-int Setup()
-{
-    Directory.CreateDirectory(work);
-    Download("https://raw.githubusercontent.com/Arshu/ArshuLauncher/main/csharp/Tools/ArshuLauncher/runArshuLauncher.cs", Path.Combine(work, "runArshuLauncher.cs"));
-    string name = "arshu-launcher-verify";
-    {
-        string from = Path.Combine(repo, "skills", name), to = Path.Combine(work, "skills", name);
-        if (Directory.Exists(to)) Directory.Delete(to, true);
-        CopyTree(from, to);
-    }
-    string seed = Path.Combine(work, "Verification");
-    if (Directory.Exists(seed)) Directory.Delete(seed, true);
-    CopyTree(Path.Combine(repo, "Verification"), seed);
-    Console.WriteLine($"ready: {work}\nThere: start the launcher on this skill, then press Record Walkthrough and Record Verification.\n" +
-        $"  dotnet run runArshuLauncher.cs -- --harness claude --skill arshu-launcher-verify --newterminal");
-    return 0;
-}
-static void CopyTree(string from, string to)
-{
-    foreach (string f in Directory.GetFiles(from, "*", SearchOption.AllDirectories))
-    {
-        string t = Path.Combine(to, Path.GetRelativePath(from, f));
-        Directory.CreateDirectory(Path.GetDirectoryName(t)!);
-        File.Copy(f, t, true);
-    }
-}
-static void Download(string url, string to)
-{
-    using var http = new HttpClient();
-    File.WriteAllBytes(to, http.GetByteArrayAsync(url).GetAwaiter().GetResult());
-}
-
 int Stop(string why) { Console.Error.WriteLine("nothing was changed: " + why); return 1; }
 static string Lf(string path) => File.ReadAllText(path).Replace("\r\n", "\n");
 // the cost recordings are git-ignored (they show the account's AI cost): a page must not link to them

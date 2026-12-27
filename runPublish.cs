@@ -75,6 +75,7 @@ string alt = (string)config["website"]!["alt"]!;
 string gifPath = Regex.Escape((string)config["website"]!["gif"]!);
 Rewrite(Path.Combine(repo, "index.html"), $@"(src=""{gifPath}"" alt="")[^""]*", m => m.Groups[1].Value + alt);
 Rewrite(Path.Combine(repo, "index.html"), $@"(<p class=""note"">)[^\n]*?(</p>\s*<p><img src=""{gifPath}"")", m => m.Groups[1].Value + caption + m.Groups[2].Value);
+Rewrite(Path.Combine(repo, "README.md"), $@"(!\[)[^\]]*(\]\({gifPath}\)\n\n\*)[^\n]*(\*)", m => m.Groups[1].Value + alt + m.Groups[2].Value + caption + m.Groups[3].Value);
 
 // ---- the sizes and times, under their own markers in the index the runner writes ----
 var media = Directory.GetFiles(Path.Combine(target, os, "media")).Where(f => !Regex.IsMatch(Path.GetFileName(f), "-cost\\.")).ToList();

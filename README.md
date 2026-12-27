@@ -33,7 +33,7 @@ assistant runs and reports, and neither of you has to take a pass on trust.
 
 ![A recording of the desktop: a terminal and the shared browser are placed side by side and the assistant starts](assets/verify-page.gif)
 
-*Arshu Launcher starting: the terminal moves aside, the assistant starts in it and the shared browser opens beside it. The skill's walkthrough records this itself.*
+*Arshu Launcher starting: the terminal moves aside, the assistant starts in it and the shared browser opens beside it. The skill's walkthrough records this itself. (9 s, 300 KB)*
 
 ### 1. Open the test page
 

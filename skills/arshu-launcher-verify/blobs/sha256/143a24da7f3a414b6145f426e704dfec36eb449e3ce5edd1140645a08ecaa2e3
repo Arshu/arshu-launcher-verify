@@ -169,10 +169,34 @@ async function checkedArgs(list) {
 
 const busy = () => [...runs.values()].some(r => r.status === 'starting' || r.status === 'running');
 
-async function startRun({ args }) {
+// ---- recordings: the walkthrough (record.mjs) and the trimming of what a recorded verification run wrote -------------------------------
+const RECORD = path.join(HERE, 'record.mjs');
+const WALKTHROUGH = path.join(REPO, 'ArshuCaptures', 'lv-walkthrough');
+let recording = { running: false, line: '' };
+const sizeOf = f => { try { const s = fs.statSync(f); return s.isDirectory() ? fs.readdirSync(f).reduce((n, x) => n + sizeOf(path.join(f, x)), 0) : s.size; } catch { return 0; } };
+// what Clear Recordings removes: the walkthrough's clips and the clips kept with each finished run. The Verification folder is never touched.
+const recordingDirs = () => [WALKTHROUGH, ...[...runs.values()].filter(r => r.status === 'done' || r.status === 'failed').map(r => path.join(runDir(r.id), 'media'))];
+const recordState = () => ({ ...recording, size: recordingDirs().reduce((n, d) => n + sizeOf(d), 0) });
+/** Runs record.mjs and keeps its last line as what the page shows. */
+function record(args, then) {
+    const child = spawn(process.execPath, [RECORD, ...args], { cwd: REPO, stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true });
+    const read = d => { recording.line = String(d).trim().split('\n').pop().slice(0, 200) || recording.line; };
+    child.stdout.on('data', read); child.stderr.on('data', read);
+    child.on('error', e => { recording = { running: false, line: e.message }; then?.(1); });
+    child.on('close', code => { recording.running = false; then?.(code); });
+}
+function startWalkthrough() {
+    if (busy() || recording.running) throw new Error('a run or a recording is still going: wait for it to end');
+    recording = { running: true, line: 'starting the walkthrough' };
+    record(['walkthrough', '--url', `http://127.0.0.1:${server.address().port}/`, '--repo', REPO]);
+}
+
+async function startRun({ args, trim }) {
+    if (recording.running) throw new Error('a recording is still going: wait for it to end');
     if (busy()) throw new Error('a run is still going on this machine: wait for it to end (one run at a time)');
     const argvList = await checkedArgs(args);
     const id = new Date().toISOString().replace(/[-:T]/g, '').slice(0, 14) + '-' + crypto.randomBytes(3).toString('hex');
+    const started = Date.now();
     const run = { id, box: 'local', args: argvList, createdAt: new Date().toISOString(), status: 'starting', exit: null, link: 'up', offset: 0, items: [], reports: [] };
     fs.mkdirSync(runDir(id), { recursive: true });
     runs.set(id, run);
@@ -182,7 +206,15 @@ async function startRun({ args }) {
     child.on('close', code => {
         fs.mkdirSync(path.join(runDir(id), 'reports'), { recursive: true });
         if (fs.existsSync(REPORT)) fs.copyFileSync(REPORT, path.join(runDir(id), 'reports', 'ToolsLocalReport.md'));
-        fs.writeFileSync(path.join(runDir(id), 'exit'), String(code ?? 1) + '\n');
+        const end = () => fs.writeFileSync(path.join(runDir(id), 'exit'), String(code ?? 1) + '\n');
+        // Record Verification: what the run wrote is trimmed, in the Verification folder and in the run's own folder, before the run counts as ended
+        const folders = trim ? [path.join(REPO, 'Verification'), path.join(runDir(id), 'media')].filter(d => fs.existsSync(d)) : [];
+        const next = () => {
+            if (!folders.length) { end(); return; }
+            recording = { running: true, line: 'trimming the still stretches' };
+            record(['trim', folders.shift(), '--since', String(started)], next);
+        };
+        next();
     });
     child.on('error', e => { fs.writeFileSync(path.join(runDir(id), 'out.log'), String(e)); fs.writeFileSync(path.join(runDir(id), 'exit'), '1\n'); });
     follow(run);
@@ -319,6 +351,18 @@ const server = http.createServer(async (req, res) => {
         if (p === '/api/folder') { const f = url.searchParams.get('path') ?? ''; let exists = false; try { exists = f.length > 0 && fs.statSync(f).isDirectory(); } catch { exists = false; } json(res, 200, { exists }); return; }
         if (['/api/options', '/api/tools', '/api/runs', '/api/verifications'].includes(p)) { json(res, 200, await payloadOf(p)); return; }
         if ((m = p.match(/^\/verification\/(\d+)\/(.*)$/))) { serveVerification(req, res, m[1], m[2]); return; }
+        if (p === '/api/record' && req.method === 'GET') { json(res, 200, recordState()); return; }
+        if (p === '/api/record' && req.method === 'POST') {
+            try { startWalkthrough(); json(res, 200, recordState()); }
+            catch (e) { json(res, 409, { error: e.message }); }
+            return;
+        }
+        if (p === '/api/recordings/clear' && req.method === 'POST') {
+            if (busy() || recording.running) { json(res, 409, { error: 'a run or a recording is still going' }); return; }
+            for (const d of recordingDirs()) fs.rmSync(d, { recursive: true, force: true });
+            recording.line = 'recordings cleared';
+            json(res, 200, recordState()); return;
+        }
         if (p === '/api/run' && req.method === 'POST') {
             try { json(res, 200, summary(await startRun(JSON.parse(await readBody(req))))); }
             catch (e) { json(res, 400, { error: e.message }); }

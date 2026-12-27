@@ -40,6 +40,15 @@
   <h1>Arshu launcher verify</h1>
   <p class="note">Builds the command line of <code>CI/runVerifyLauncher.cs</code> from the runner's own option list, starts the run on this machine, and opens a page of its own for the run.</p>
 
+  <fieldset class="compact" id="recfield"><legend>Recording</legend>
+    <div class="line">
+      <button type="button" id="rec-walk" title="Tours this page in a new tab and records it. It never presses Run: no tokens, and you can keep using the desktop (leave the browser window open).">Record Walkthrough</button>
+      <button type="button" id="rec-verify" title="Runs every test group for the ticked harnesses and keeps the recordings, trimmed. It takes over the desktop: keep your hands off the mouse and keyboard until it ends. It uses your assistant's tokens.">Record Verification</button>
+      <button type="button" id="rec-clear" title="Deletes the walkthrough clips and the clips kept with finished runs. The Verification folder is never touched.">Clear Recordings</button>
+      <span id="recmsg" class="muted"></span>
+    </div>
+  </fieldset>
+
   <fieldset class="compact" style="position:relative"><legend>Run</legend>
     <button type="button" id="adv" class="toggle" aria-expanded="false" aria-controls="advanced">Advanced &#9662;</button>
     <div class="line"><b>Machines</b><span id="boxes" title="this PC: the verification runs on this machine only"></span></div>
@@ -212,6 +221,43 @@ function preview() {
   $('#msg').className = noFolder ? 'bad' : '';
   $('#msg').textContent = noFolder ? 'no launch path (tools.json)' : (runnable ? '' : 'tick a group or a scenario');
 }
+
+// The Recording section. Each button needs two clicks: the first adds "?" for 3 s.
+let recState = { running: false, line: '', size: 0 }, recArmed = { id: '', until: 0 };
+const recLabels = { 'rec-walk': 'Record Walkthrough', 'rec-verify': 'Record Verification', 'rec-clear': 'Clear Recordings' };
+function paintRecording() {
+  for (const [id, label] of Object.entries(recLabels)) {
+    const size = id === 'rec-clear' && recState.size ? ` (${Math.max(1, Math.round(recState.size / 1e6))} MB)` : '';
+    $('#' + id).textContent = label + size + (recArmed.id === id && Date.now() < recArmed.until ? '?' : '');
+    $('#' + id).disabled = recState.running || (id === 'rec-clear' && !recState.size);
+  }
+  $('#recmsg').textContent = recState.line;
+}
+async function pollRecording() { try { recState = await (await fetch('/api/record')).json(); } catch { /* the server is gone */ } paintRecording(); }
+const post = async (url, body) => {
+  const r = await fetch(url, { method: 'POST', headers: { 'content-type': 'application/json', 'x-lt': '1' }, body: JSON.stringify(body ?? {}) });
+  const j = await r.json();
+  if (!r.ok) throw new Error(j.error);
+  return j;
+};
+for (const id of Object.keys(recLabels)) $('#' + id).addEventListener('click', async () => {
+  if (recArmed.id !== id || Date.now() >= recArmed.until) { recArmed = { id, until: Date.now() + 3000 }; paintRecording(); setTimeout(paintRecording, 3050); return; }
+  recArmed = { id: '', until: 0 };
+  try {
+    if (id === 'rec-walk') await post('/api/record');
+    else if (id === 'rec-clear') await post('/api/recordings/clear');
+    else {
+      // every group, the harnesses as ticked
+      document.querySelectorAll('#groups input[type=checkbox]').forEach(b => { if (!b.checked) b.click(); });
+      saveChoices();
+      const run = await post('/api/run', { args: collect(), trim: true });
+      window.open('/run/' + run.id, '_blank');
+      refreshRuns();
+    }
+  } catch (e) { recState.line = e.message; paintRecording(); return; }
+  pollRecording();
+});
+pollRecording(); setInterval(pollRecording, 2000);
 
 $('#run').addEventListener('click', async () => {
   $('#run').disabled = true; $('#msg').className = ''; $('#msg').textContent = 'starting...';

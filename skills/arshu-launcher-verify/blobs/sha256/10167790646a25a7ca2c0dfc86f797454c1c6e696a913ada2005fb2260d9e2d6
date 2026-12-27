@@ -31,6 +31,16 @@ one runs. **Never press Run for the user** and never start a run they did not as
 
 One run at a time: a second Run while one is going is refused with the reason.
 
+## Recording
+
+The **Recording** section above **Run** has three buttons, each pressed twice:
+
+- **Record Walkthrough** tours the page in a new tab and records it to `ArshuCaptures/lv-walkthrough/` (`record.mjs`, needs `ffmpeg`). It never
+  presses Run, costs no tokens, and the user can keep using the desktop.
+- **Record Verification** runs every test group for the ticked harnesses, then shortens what stands still in the recordings. It takes over the
+  desktop and costs tokens: **the user presses it, or asks you to, after saying their hands are off.**
+- **Clear Recordings** deletes the walkthrough clips and the clips kept with finished runs; the Verification folder stays.
+
 ## The runs table and the run page
 
 - **Runs** lists the runs of this page. Each row opens its run page and has **Re-run** (a finished run with something left: its failed and

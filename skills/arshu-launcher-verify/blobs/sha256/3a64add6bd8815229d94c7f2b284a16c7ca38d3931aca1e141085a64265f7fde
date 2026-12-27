@@ -1,0 +1,1 @@
+{"name":"arshu-launcher-verify","version":"2026.12.29","kind":"mixed","description":"Verify the Launcher\u0027s scenarios on this machine from a page in the shared browser: pick the harness and the groups, press Run, watch the run and its report. Packs Node.js JavaScript and C# .cs scripts that run on your PC.","requires":[],"platforms":[]}

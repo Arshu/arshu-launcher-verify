@@ -200,11 +200,11 @@ Arshu Launcher's own [verification index](https://github.com/Arshu/ArshuLauncher
 
 | OS | Harness | Links |
 |----|---------|-------|
-| **win64** | `claude` | [mp4](media/launcher-claude-cost.mp4) / [png](media/launcher-claude-cost.png) |
-| **win64** | `codex` | [mp4](media/launcher-codex-cost.mp4) / [png](media/launcher-codex-cost.png) |
-| **win64** | `pi` | [mp4](media/launcher-pi-cost.mp4) / [png](media/launcher-pi-cost.png) |
-| **win64** | `claudeapp` | [mp4](media/launcher-claudeapp-cost.mp4) / [png](media/launcher-claudeapp-cost.png) |
-| **win64** | `codexapp` | [mp4](media/launcher-codexapp-cost.mp4) / [png](media/launcher-codexapp-cost.png) |
+| **win64** | `claude` | not published: it shows the account's AI cost |
+| **win64** | `codex` | not published: it shows the account's AI cost |
+| **win64** | `pi` | not published: it shows the account's AI cost |
+| **win64** | `claudeapp` | not published: it shows the account's AI cost |
+| **win64** | `codexapp` | not published: it shows the account's AI cost |
 
 <!-- media:end -->
 

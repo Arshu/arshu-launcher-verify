@@ -16,11 +16,11 @@ The harness's own turns; the browser, the endpoint and the panel cost nothing.
 'unavailable', or the text shifted away from the edge with no panel.
 
 ## Evidence
-- claude: [mp4](media/launcher-claude-cost.mp4) / [png](media/launcher-claude-cost.png)
-- codex: [mp4](media/launcher-codex-cost.mp4) / [png](media/launcher-codex-cost.png)
-- pi: [mp4](media/launcher-pi-cost.mp4) / [png](media/launcher-pi-cost.png)
-- claudeapp: [mp4](media/launcher-claudeapp-cost.mp4) / [png](media/launcher-claudeapp-cost.png)
-- codexapp: [mp4](media/launcher-codexapp-cost.mp4) / [png](media/launcher-codexapp-cost.png)
+- claude: not published: it shows the account's AI cost
+- codex: not published: it shows the account's AI cost
+- pi: not published: it shows the account's AI cost
+- claudeapp: not published: it shows the account's AI cost
+- codexapp: not published: it shows the account's AI cost
 
 Recording: generated 2026-12-21 by runToolsLocal from CI/Scenarios.json (scenario C1): one film of the run, cut between the marks of the steps; only an agent whose every step passed is written.
 

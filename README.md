@@ -118,6 +118,13 @@ never changes the launcher or the runner to make a scenario pass, and publishes 
 It needs Windows, .NET 10, Node.js 20+ and Claude Code, Codex or pi, signed in. In an empty folder, in PowerShell:
 
 ```
+irm https://raw.githubusercontent.com/Arshu/arshu-launcher-verify/main/runArshuLauncherVerify.cs -OutFile runArshuLauncherVerify.cs; dotnet run runArshuLauncherVerify.cs
+```
+
+It puts everything in `AIWork` in your user folder (pass `codex` or `pi` to use that assistant). From a clone, double-click
+`runArshuLauncherVerify.bat`. To run the two steps yourself instead:
+
+```
 iwr https://raw.githubusercontent.com/Arshu/ArshuLauncher/main/csharp/Tools/ArshuLauncher/runArshuLauncher.cs -OutFile runArshuLauncher.cs
 dotnet run runArshuLauncher.cs -- --harness claude --skill arshu-launcher-verify --newterminal
 ```

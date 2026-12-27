@@ -19,8 +19,7 @@ Active Testing example skill for [Arshu Launcher](https://github.com/Arshu/Arshu
 
 **Verification index**: [of the skill itself](Verification/arshu-launcher-verify.md), and [of what it verified](Verification/README.md); the recordings are being re-made.
 
-> **This repository is a showcase.** The skill and its scripts are not published here:
-> [ask for them by email](mailto:srid68@gmail.com?subject=arshu-launcher-verify%20access).
+> **The skill is a free download** and is in this repository: see [Get the skill](#get-the-skill).
 
 ## What the skill is for
 
@@ -116,9 +115,16 @@ never changes the launcher or the runner to make a scenario pass, and publishes 
 
 ## Get the skill
 
-[Email to ask for access](mailto:srid68@gmail.com?subject=arshu-launcher-verify%20access): say which platform you run on and
-what you would like to test. It needs Arshu Launcher, .NET 10, Node.js 20+ and at least one of Claude Code, Codex or pi,
-signed in.
+It needs Windows, .NET 10, Node.js 20+ and Claude Code, Codex or pi, signed in. In an empty folder, in PowerShell:
+
+```
+iwr https://raw.githubusercontent.com/Arshu/ArshuLauncher/main/csharp/Tools/ArshuLauncher/runArshuLauncher.cs -OutFile runArshuLauncher.cs
+dotnet run runArshuLauncher.cs -- --harness claude --skill arshu-launcher-verify --newterminal
+```
+
+The launcher downloads the skill from `skills/arshu-launcher-verify/` here and checks every file. The scenarios open real terminals and a
+browser on your desktop and use your assistant's tokens: keep your hands off the mouse and keyboard while one runs. The files in `skills/`
+are generated; issues are welcome, edits to them are not taken.
 
 ## The other two examples
 
@@ -146,4 +152,4 @@ Issues for bug fixes and fine-tuning are handled when time is available, so plea
 
 ## License
 
-This README and the recordings are under the [0BSD License](LICENSE) © 2026 Sridharan Srinivasan. The skill is shared on request.
+The skill, this README and the recordings are under the [0BSD License](LICENSE) © 2026 Sridharan Srinivasan.

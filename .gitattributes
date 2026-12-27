@@ -1,0 +1,2 @@
+# The downloadable skill is committed byte for byte: the launcher checks the SHA-256 of each file it downloads.
+skills/arshu-launcher-verify/** -text

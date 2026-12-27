@@ -1,0 +1,16 @@
+{
+  "kind": "mixed",
+  "files": {
+    "SKILL.md": "1047a6bc95a3c19ba5a5dc6e622637e060efbbe6fd49f40e149426fcb7b536f4",
+    "index.html": "cc9e35c732b41ea46344e3a3f1a66116aa47640bb1f7411608ce2639c7e28a4b",
+    "run.html": "3cf69982866f4ce3092c354d5759da3d4d1aebf8beb26e313d0fafc6c0c441d0",
+    "runner/CI/Scenarios.json": "eefe1f05c1029b33287add14354219d51af1e3972a23d3029a609191a82a65a1",
+    "runner/CI/Verification/hackernews/01-groups.json": "da8628a5e620a9f1b8ae56881539cd32dc032a21e7a4259d7a4efa881b167ca8",
+    "runner/CI/Verification/hackernews/21-requests.json": "baeb5c6cecd7b26bf99675534ce6a52b5104dec74d9084df1ec3433f8c986e65",
+    "runner/CI/Verification/localai/01-start.json": "eba683556874a2d49f19ceb93507e1af7383e9f1133f2a8f2931b82bb6ec4fcf",
+    "runner/CI/runToolsRecord.cs": "57d7a14e973037b69e84c7a7e2f13fedeae901bed5cab08864ff5236e8178850",
+    "runner/CI/runVerifyLauncher.cs": "d9f7013290f6d1d75ad74554e6caa248d843bedf3598eda087afc383bc2fa13e",
+    "tools.json": "40e2ee60052221df9530fe46efb2e0584d82f5243ca83f7120a94853aabb426e",
+    "verifytest.mjs": "66e74d67a91ded82307b21ccc2802a1ab42dac487636a0644c0ec0f8776c1c77"
+  }
+}

@@ -1,0 +1,1837 @@
+{
+  "_": "The Launcher\u0027s desktop scenarios of the published variant, cut from the full catalog of ArshuTools by CI/runToolsRelease.cs --verified; never edit by hand.",
+  "tools": [
+    "launcher"
+  ],
+  "skills": {},
+  "requiredGroups": [
+    "harness",
+    "terminal",
+    "cost"
+  ],
+  "groups": {
+    "harness": "tool",
+    "terminal": "tool",
+    "cost": "tool",
+    "desktop": "launcher"
+  },
+  "runs": {
+    "launcher/published": {
+      "harness": "scenarios",
+      "terminal": "scenarios",
+      "cost": "scenarios",
+      "desktop": "scenarios"
+    }
+  },
+  "gaps": [],
+  "unverified": {},
+  "scenarios": [
+    {
+      "id": "H1",
+      "group": "harness",
+      "from": "launcher",
+      "base": {
+        "row": "16",
+        "media": "05",
+        "page": "16-launcher-in-harness.md",
+        "title": "Launcher started from inside a harness",
+        "task": "Started from inside a harness (claude, codex or pi typed in a plain terminal, then asked to run the launcher), the launcher puts the harness\u0027s terminal on the left and the shared browser on the right.",
+        "what": "A person opens a plain terminal in the launcher repository, types the harness (claude, codex or pi), and asks it to run \u0060dotnet run csharp/Tools/ArshuLauncher/runArshuLauncher.cs\u0060. The launcher moves that terminal to the left third of the work area and opens the shared browser on the right two thirds (\u0022Arshu Launcher ... DevTools protocol on 127.0.0.1:9222\u0022, with the AI cost bar). The harness keeps running in its own terminal; the launcher starts no second one.",
+        "who": "Everyone who starts the launcher from inside a harness; the start from a plain terminal (rows 12-15) is the other way in.",
+        "cost": "One short assistant turn to run the command; the launch and the browser cost nothing.",
+        "verify": [
+          "Open a terminal in the ArshuLauncher clone and type \u0060claude\u0060 (or \u0060codex\u0060, \u0060pi\u0060); wait for the harness screen.",
+          "Ask it: \u0060Run dotnet run csharp/Tools/ArshuLauncher/runArshuLauncher.cs\u0060.",
+          "Expect the harness\u0027s terminal on the left edge of the work area and the browser on the right, filling the rest; the browser stays open and shows its page."
+        ],
+        "mustNot": "The browser covering the whole screen (\u0022the browser alone\u0022), the harness\u0027s terminal staying where it was, or a second harness terminal opening.",
+        "automated": "runToolsLocal \u0060--tool launcher --variant published --group harness\u0060: the terminal and the browser placement (24 px slack), the session file, the DevTools port, both windows drawn, the AI cost bar shown with a Session and a Group value (0.00 is fine), the end of the session.",
+        "steps": [
+          {
+            "do": "mark",
+            "name": "start"
+          },
+          {
+            "do": "terminal"
+          },
+          {
+            "do": "type",
+            "target": "term",
+            "text": "${harness}",
+            "enter": true,
+            "ms": 30
+          },
+          {
+            "do": "waitUp",
+            "seconds": 60
+          },
+          {
+            "do": "mark",
+            "name": "up"
+          },
+          {
+            "do": "type",
+            "target": "term",
+            "text": "Run ${run} from this folder${outside}",
+            "enter": true,
+            "ms": 10
+          },
+          {
+            "do": "mark",
+            "name": "instructed"
+          },
+          {
+            "do": "session",
+            "seconds": 90
+          },
+          {
+            "do": "skipHarness",
+            "value": true
+          },
+          {
+            "do": "port"
+          },
+          {
+            "do": "placed",
+            "target": "term"
+          },
+          {
+            "do": "settle",
+            "target": "term",
+            "quiet": 3,
+            "seconds": 12
+          },
+          {
+            "do": "pageEval",
+            "name": "the AI cost bar is shown on screen with a Session and a Group value (0.00 is fine)",
+            "text": "(()=\u003E{const b=document.getElementById(\u0027jc-costbar\u0027);if(!(b\u0026\u0026b.__bar\u0026\u0026b.__c))return false;const r=b.__bar.getBoundingClientRect();return r.width\u003E0\u0026\u0026r.height\u003E0\u0026\u0026/^AI cost:\\s*Session\\s*\\$\\d\u002B\\.\\d\\d\\*?\\s*\\|\\s*Group .\u002B\\$\\d\u002B\\.\\d\\d\\*?$/.test(b.__c.textContent.trim())})()",
+            "seconds": 60,
+            "diag": "(()=\u003E{const b=document.getElementById(\u0027jc-costbar\u0027);if(!b)return \u0027no #jc-costbar element in the page\u0027;const r=b.__bar?b.__bar.getBoundingClientRect():null;return \u0027bar text: \u0027\u002B(b.__c?b.__c.textContent:b.textContent)\u002B\u0027; size \u0027\u002B(r?Math.round(r.width)\u002B\u0027x\u0027\u002BMath.round(r.height):\u0027no bar element\u0027)})()"
+          },
+          {
+            "do": "drawn"
+          },
+          {
+            "do": "screenshot"
+          },
+          {
+            "do": "mark",
+            "name": "end"
+          }
+        ],
+        "gifs": [
+          {
+            "name": "types",
+            "from": "start",
+            "to": "up",
+            "pad": 1
+          },
+          {
+            "name": "instruction",
+            "from": "up",
+            "to": "instructed",
+            "pad": 2
+          },
+          {
+            "name": "placed",
+            "from": "instructed",
+            "to": "end",
+            "pad": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "T1",
+      "group": "terminal",
+      "from": "launcher",
+      "base": {
+        "row": "12",
+        "media": "01",
+        "page": "12-launcher-without-skill.md",
+        "title": "Launcher without a skill",
+        "task": "Started without a skill, the launcher puts its terminal (claude, codex or pi starts in it) and the shared browser side by side and the assistant lists what to do (Hacker News, browser, doctor, install, something else). Claude shows an arrow-key menu; codex and pi print a list and wait for typed input.",
+        "what": "Started with no skill named (and \u0060DefaultSkill\u0060 empty in \u0060runArshuLauncher.json\u0060), the launcher moves the terminal it was started in to the left, starts the harness in it, and opens the shared browser on the right (\u0022Arshu Launcher ... DevTools protocol on 127.0.0.1:9222\u0022), and the assistant asks what to do: Hacker News, the browser skill, the doctor, install, or something else. Done for the three harnesses.",
+        "who": "Everyone; it is the launcher\u0027s own default (\u0060arshu-launcher\u0060), not a persona feature.",
+        "cost": "One short assistant turn to list the choices; the browser and the launch cost nothing.",
+        "verify": [
+          "Make sure \u0060DefaultSkill\u0060 is empty in \u0060runArshuLauncher.json\u0060 (the launcher writes the last \u0060--skill\u0060 you used there).",
+          "Run \u0060dotnet run csharp/Tools/ArshuLauncher/runArshuLauncher.cs -- --harness \u003Cclaude|codex|pi\u003E\u0060 in a terminal opened in the clone.",
+          "Expect that same terminal to move to the left, the browser to open on the right, the harness to start in the terminal, and a list of choices within about 30 s (codex and pi take 15-25 s, claude 10-15 s).",
+          "claude shows an arrow-key menu; codex and pi print a numbered list and wait for you to type the answer. The wording of the list is written by the assistant and differs from run to run."
+        ],
+        "mustNot": "No skill starts by itself, nothing is installed before you answer, and nothing is written to any website.",
+        "automated": "runToolsLocal \u0060--tool launcher --variant published --group terminal\u0060: the terminal and the browser placement, the session file, the DevTools port, the assistant\u0027s list on screen (its wording is not asserted: the assistant writes it), the end of the session.",
+        "steps": [
+          {
+            "do": "mark",
+            "name": "start"
+          },
+          {
+            "do": "terminal"
+          },
+          {
+            "do": "type",
+            "target": "term",
+            "text": "${run} --harness ${harness}",
+            "enter": true,
+            "ms": 10
+          },
+          {
+            "do": "mark",
+            "name": "typed"
+          },
+          {
+            "do": "session",
+            "seconds": 60
+          },
+          {
+            "do": "skipHarness",
+            "value": false
+          },
+          {
+            "do": "port"
+          },
+          {
+            "do": "placed",
+            "target": "term"
+          },
+          {
+            "do": "waitText",
+            "target": "term",
+            "text": "${choices}",
+            "seconds": 120
+          },
+          {
+            "do": "quiet",
+            "target": "term",
+            "quiet": 2,
+            "seconds": 60
+          },
+          {
+            "do": "waitText",
+            "target": "term",
+            "text": "${choices}",
+            "seconds": 5
+          },
+          {
+            "do": "mark",
+            "name": "choices"
+          },
+          {
+            "do": "wait",
+            "seconds": 1
+          },
+          {
+            "do": "drawn"
+          },
+          {
+            "do": "screenshot"
+          },
+          {
+            "do": "mark",
+            "name": "end"
+          }
+        ],
+        "gifs": [
+          {
+            "name": "types",
+            "from": "start",
+            "to": "typed",
+            "pad": 1
+          },
+          {
+            "name": "opens",
+            "from": "typed",
+            "to": "choices",
+            "pad": 1
+          },
+          {
+            "name": "choices",
+            "from": "choices",
+            "to": "end",
+            "pad": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "T2",
+      "group": "terminal",
+      "from": "launcher",
+      "base": {
+        "row": "13",
+        "media": "02",
+        "page": "13-menu-doctor.md",
+        "title": "Menu: the launcher\u0027s doctor",
+        "task": "Choosing \u0060arshu-launcher-doctor\u0060 in the menu runs the launcher\u0027s doctor and explains each problem with its fix; nothing is changed.",
+        "what": "From the launcher\u0027s list of choices the person picks \u0060arshu-launcher-doctor\u0060 (claude: the entry is chosen in its menu; codex and pi: its name is typed). The assistant runs the launcher\u0027s doctor and reports every check with the fix for each problem. The doctor only reports: nothing is installed, started or changed.",
+        "who": "Everyone; the launcher\u0027s own troubleshooting skill.",
+        "cost": "One assistant turn that runs the doctor and writes its report; the doctor itself costs nothing.",
+        "verify": [
+          "Make sure \u0060DefaultSkill\u0060 is empty in \u0060runArshuLauncher.json\u0060 (the launcher writes the last \u0060--skill\u0060 you used there).",
+          "Run \u0060dotnet run csharp/Tools/ArshuLauncher/runArshuLauncher.cs -- --harness \u003Cclaude|codex|pi\u003E\u0060 in a terminal opened in the clone and wait for the list of choices.",
+          "Choose \u0060arshu-launcher-doctor\u0060.",
+          "Expect a report of the checks (terminal, browser, Node.js, Playwright, port 9222) with a fix for each problem, and no change to the machine."
+        ],
+        "mustNot": "Nothing is installed or changed; the assistant does not close or kill a browser.",
+        "automated": "runToolsLocal \u0060--tool launcher --variant published --scenario T2\u0060: the layout, the session file, the menu entry chosen by its name, the assistant\u0027s reply written and quiet for 10 s (its wording is not asserted).",
+        "steps": [
+          {
+            "do": "mark",
+            "name": "start"
+          },
+          {
+            "do": "terminal"
+          },
+          {
+            "do": "type",
+            "target": "term",
+            "text": "${run} --harness ${harness}",
+            "enter": true,
+            "ms": 10
+          },
+          {
+            "do": "mark",
+            "name": "typed"
+          },
+          {
+            "do": "session",
+            "seconds": 60
+          },
+          {
+            "do": "skipHarness",
+            "value": false
+          },
+          {
+            "do": "port"
+          },
+          {
+            "do": "placed",
+            "target": "term"
+          },
+          {
+            "do": "waitText",
+            "target": "term",
+            "text": "${choices}",
+            "seconds": 45
+          },
+          {
+            "do": "quiet",
+            "target": "term",
+            "quiet": 2,
+            "seconds": 60
+          },
+          {
+            "do": "waitText",
+            "target": "term",
+            "text": "${choices}",
+            "seconds": 5
+          },
+          {
+            "do": "mark",
+            "name": "choices"
+          },
+          {
+            "do": "pick",
+            "target": "term",
+            "text": "arshu-launcher-doctor"
+          },
+          {
+            "do": "mark",
+            "name": "picked"
+          },
+          {
+            "do": "quiet",
+            "target": "term",
+            "quiet": 3,
+            "seconds": 150
+          },
+          {
+            "do": "absent",
+            "target": "term",
+            "text": "CS2012|is denied|cannot open|Access to the path"
+          },
+          {
+            "do": "waitText",
+            "target": "term",
+            "text": "[ok]|[missing]|[optional]",
+            "transcript": "codex,pi",
+            "transcriptText": "[ok] platform",
+            "seconds": 5
+          },
+          {
+            "do": "screenshot"
+          },
+          {
+            "do": "mark",
+            "name": "end"
+          }
+        ],
+        "gifs": [
+          {
+            "name": "types",
+            "from": "start",
+            "to": "typed",
+            "pad": 1
+          },
+          {
+            "name": "opens",
+            "from": "typed",
+            "to": "choices",
+            "pad": 1
+          },
+          {
+            "name": "menu",
+            "from": "choices",
+            "to": "picked",
+            "pad": 1
+          },
+          {
+            "name": "doctor",
+            "from": "picked",
+            "to": "end",
+            "pad": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "T3",
+      "group": "terminal",
+      "from": "launcher",
+      "base": {
+        "row": "14",
+        "media": "03",
+        "page": "14-menu-install.md",
+        "title": "Menu: the launcher\u0027s install",
+        "task": "Choosing \u0060arshu-launcher-install\u0060 checks what the session still needs (terminal, browser, Node.js, Playwright) and asks before installing anything.",
+        "what": "From the launcher\u0027s list of choices the person picks \u0060arshu-launcher-install\u0060. The assistant checks what is missing on the machine (terminal, browser, Node.js, Playwright, ffmpeg) and asks before every install; when nothing is missing it says so.",
+        "who": "Everyone setting the launcher up on a new machine.",
+        "cost": "One assistant turn for the check; installs, if the person agrees, are the machine\u0027s own.",
+        "verify": [
+          "Make sure \u0060DefaultSkill\u0060 is empty in \u0060runArshuLauncher.json\u0060 (the launcher writes the last \u0060--skill\u0060 you used there).",
+          "Run \u0060dotnet run csharp/Tools/ArshuLauncher/runArshuLauncher.cs -- --harness \u003Cclaude|codex|pi\u003E\u0060 in a terminal opened in the clone and wait for the list of choices.",
+          "Choose \u0060arshu-launcher-install\u0060.",
+          "Expect a list of what is present and what is missing, and a question before anything is installed."
+        ],
+        "mustNot": "Nothing is installed without the person answering yes.",
+        "automated": "runToolsLocal \u0060--tool launcher --variant published --scenario T3\u0060: the layout, the session file, the menu entry chosen by its name, the assistant\u0027s reply written and quiet for 10 s (its wording is not asserted).",
+        "steps": [
+          {
+            "do": "mark",
+            "name": "start"
+          },
+          {
+            "do": "terminal"
+          },
+          {
+            "do": "type",
+            "target": "term",
+            "text": "${run} --harness ${harness}",
+            "enter": true,
+            "ms": 10
+          },
+          {
+            "do": "mark",
+            "name": "typed"
+          },
+          {
+            "do": "session",
+            "seconds": 60
+          },
+          {
+            "do": "skipHarness",
+            "value": false
+          },
+          {
+            "do": "port"
+          },
+          {
+            "do": "placed",
+            "target": "term"
+          },
+          {
+            "do": "waitText",
+            "target": "term",
+            "text": "${choices}",
+            "seconds": 45
+          },
+          {
+            "do": "quiet",
+            "target": "term",
+            "quiet": 2,
+            "seconds": 60
+          },
+          {
+            "do": "waitText",
+            "target": "term",
+            "text": "${choices}",
+            "seconds": 5
+          },
+          {
+            "do": "mark",
+            "name": "choices"
+          },
+          {
+            "do": "pick",
+            "target": "term",
+            "text": "arshu-launcher-install"
+          },
+          {
+            "do": "mark",
+            "name": "picked"
+          },
+          {
+            "do": "quiet",
+            "target": "term",
+            "quiet": 3,
+            "seconds": 150
+          },
+          {
+            "do": "absent",
+            "target": "term",
+            "text": "CS2012|is denied|cannot open|Access to the path"
+          },
+          {
+            "do": "waitText",
+            "target": "term",
+            "text": "Node|Playwright",
+            "seconds": 5
+          },
+          {
+            "do": "screenshot"
+          },
+          {
+            "do": "mark",
+            "name": "end"
+          }
+        ],
+        "gifs": [
+          {
+            "name": "types",
+            "from": "start",
+            "to": "typed",
+            "pad": 1
+          },
+          {
+            "name": "opens",
+            "from": "typed",
+            "to": "choices",
+            "pad": 1
+          },
+          {
+            "name": "menu",
+            "from": "choices",
+            "to": "picked",
+            "pad": 1
+          },
+          {
+            "name": "install",
+            "from": "picked",
+            "to": "end",
+            "pad": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "T4",
+      "group": "terminal",
+      "from": "launcher",
+      "base": {
+        "row": "15",
+        "media": "04",
+        "page": "15-menu-arshu-browser.md",
+        "title": "Menu: the Arshu browser",
+        "task": "Choosing \u0060arshu-browser\u0060 attaches Playwright to the shared browser; \u0022open news.ycombinator.com\u0022 then opens Hacker News in the shared window.",
+        "what": "From the launcher\u0027s list of choices the person picks \u0060arshu-browser\u0060; the assistant attaches to the shared browser on port 9222. The person then asks \u0022open news.ycombinator.com\u0022 and the page opens in the shared window, to the right of the terminal.",
+        "who": "Everyone who wants the assistant to drive the shared browser.",
+        "cost": "Two short assistant turns; the browser costs nothing.",
+        "verify": [
+          "Make sure \u0060DefaultSkill\u0060 is empty in \u0060runArshuLauncher.json\u0060 (the launcher writes the last \u0060--skill\u0060 you used there).",
+          "Run \u0060dotnet run csharp/Tools/ArshuLauncher/runArshuLauncher.cs -- --harness \u003Cclaude|codex|pi\u003E\u0060 in a terminal opened in the clone and wait for the list of choices.",
+          "Choose \u0060arshu-browser\u0060.",
+          "Ask: \u0060open news.ycombinator.com\u0060.",
+          "Expect Hacker News to load in the shared browser window."
+        ],
+        "mustNot": "No second browser opens; nothing is written to the website.",
+        "automated": "runToolsLocal \u0060--tool launcher --variant published --scenario T4\u0060: the layout, the menu entry chosen by its name, and a page of news.ycombinator.com in the shared browser (read over its DevTools port).",
+        "steps": [
+          {
+            "do": "mark",
+            "name": "start"
+          },
+          {
+            "do": "terminal"
+          },
+          {
+            "do": "type",
+            "target": "term",
+            "text": "${run} --harness ${harness}",
+            "enter": true,
+            "ms": 10
+          },
+          {
+            "do": "mark",
+            "name": "typed"
+          },
+          {
+            "do": "session",
+            "seconds": 60
+          },
+          {
+            "do": "skipHarness",
+            "value": false
+          },
+          {
+            "do": "port"
+          },
+          {
+            "do": "placed",
+            "target": "term"
+          },
+          {
+            "do": "waitText",
+            "target": "term",
+            "text": "${choices}",
+            "seconds": 45
+          },
+          {
+            "do": "quiet",
+            "target": "term",
+            "quiet": 2,
+            "seconds": 60
+          },
+          {
+            "do": "waitText",
+            "target": "term",
+            "text": "${choices}",
+            "seconds": 5
+          },
+          {
+            "do": "mark",
+            "name": "choices"
+          },
+          {
+            "do": "pick",
+            "target": "term",
+            "text": "arshu-browser"
+          },
+          {
+            "do": "mark",
+            "name": "picked"
+          },
+          {
+            "do": "quiet",
+            "target": "term",
+            "quiet": 3,
+            "seconds": 90
+          },
+          {
+            "do": "type",
+            "target": "term",
+            "text": "open news.ycombinator.com",
+            "enter": true,
+            "ms": 10
+          },
+          {
+            "do": "mark",
+            "name": "asked"
+          },
+          {
+            "do": "page",
+            "text": "ycombinator.com",
+            "seconds": 60
+          },
+          {
+            "do": "quiet",
+            "target": "term",
+            "quiet": 3,
+            "seconds": 90
+          },
+          {
+            "do": "screenshot"
+          },
+          {
+            "do": "mark",
+            "name": "end"
+          }
+        ],
+        "gifs": [
+          {
+            "name": "types",
+            "from": "start",
+            "to": "typed",
+            "pad": 1
+          },
+          {
+            "name": "opens",
+            "from": "typed",
+            "to": "choices",
+            "pad": 1
+          },
+          {
+            "name": "menu",
+            "from": "choices",
+            "to": "picked",
+            "pad": 1
+          },
+          {
+            "name": "opens-page",
+            "from": "asked",
+            "to": "end",
+            "pad": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "T5",
+      "group": "terminal",
+      "from": "launcher",
+      "base": {
+        "row": "17",
+        "media": "05",
+        "page": "17-skill-and-args.md",
+        "appNotApplicable": "run inside a harness, the Launcher refuses --skill, --skillargs and --group (they have nothing to start or record) before it reads their values; an app always runs the Launcher inside a harness, so this terminal scenario has no counterpart for it",
+        "title": "A skill and its arguments on the command line",
+        "task": "\u0060--skill arshu-browser --skillargs \u0022open news.ycombinator.com\u0022\u0060 starts the harness on that skill with that request; no menu, and Hacker News opens in the shared window.",
+        "what": "The person gives the skill and its request on the command line. The launcher opens the terminal and the browser, starts the harness on \u0060arshu-browser\u0060 with \u0060open news.ycombinator.com\u0060 as its first message, and the page opens in the shared window with no list of choices in between.",
+        "who": "Anyone who knows what they want to start and does not need the list of choices.",
+        "cost": "One short assistant turn; the browser costs nothing.",
+        "verify": [
+          "Run \u0060dotnet run csharp/Tools/ArshuLauncher/runArshuLauncher.cs -- --harness \u003Cclaude|codex|pi\u003E --skill arshu-browser --skillargs \u0022open news.ycombinator.com\u0022\u0060 in a terminal opened in the clone.",
+          "Expect no list of choices: the harness starts on the skill and acts on the request.",
+          "Expect Hacker News to load in the shared browser window, to the right of the terminal."
+        ],
+        "mustNot": "No list of choices is shown; no second browser opens; nothing is written to the website.",
+        "automated": "runToolsLocal \u0060--tool launcher --variant published --scenario T5\u0060: the layout, and a page of news.ycombinator.com in the shared browser (read over its DevTools port).",
+        "steps": [
+          {
+            "do": "mark",
+            "name": "start"
+          },
+          {
+            "do": "terminal"
+          },
+          {
+            "do": "type",
+            "target": "term",
+            "text": "${run} --harness ${harness} --skill arshu-browser --skillargs \u0022open news.ycombinator.com\u0022",
+            "enter": true,
+            "ms": 10
+          },
+          {
+            "do": "mark",
+            "name": "typed"
+          },
+          {
+            "do": "session",
+            "seconds": 60
+          },
+          {
+            "do": "skipHarness",
+            "value": false
+          },
+          {
+            "do": "port"
+          },
+          {
+            "do": "placed",
+            "target": "term"
+          },
+          {
+            "do": "page",
+            "text": "ycombinator.com",
+            "seconds": 120
+          },
+          {
+            "do": "mark",
+            "name": "page"
+          },
+          {
+            "do": "quiet",
+            "target": "term",
+            "quiet": 3,
+            "seconds": 90
+          },
+          {
+            "do": "screenshot"
+          },
+          {
+            "do": "mark",
+            "name": "end"
+          }
+        ],
+        "gifs": [
+          {
+            "name": "types",
+            "from": "start",
+            "to": "typed",
+            "pad": 1
+          },
+          {
+            "name": "opens-page",
+            "from": "typed",
+            "to": "end",
+            "pad": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "T6",
+      "group": "terminal",
+      "from": "launcher",
+      "base": {
+        "row": "18",
+        "media": "06",
+        "page": "18-position-bottom-top.md",
+        "title": "Layout: terminal below, browser above",
+        "task": "\u0060--position bottom:top --ratio 1:2\u0060 places the terminal and the browser with the terminal at the bottom and the browser above it, in the ratio 1:2.",
+        "what": "The person gives the layout on the command line. The terminal and the shared browser are placed with the terminal at the bottom and the browser above it, in the ratio 1:2, and the list of choices appears in the terminal.",
+        "who": "Anyone who wants the terminal and the browser laid out differently from the default.",
+        "cost": "None: the launcher only places two windows.",
+        "verify": [
+          "Run \u0060dotnet run csharp/Tools/ArshuLauncher/runArshuLauncher.cs -- --harness \u003Cclaude|codex|pi\u003E --position bottom:top --ratio 1:2\u0060 in a terminal opened in the clone.",
+          "Expect the terminal and the browser with the terminal at the bottom and the browser above it, in the ratio 1:2.",
+          "Expect the list of choices in the terminal."
+        ],
+        "mustNot": "The two windows do not overlap; the launcher does not fall back to the default layout.",
+        "automated": "runToolsLocal \u0060--tool launcher --variant published --scenario T6\u0060: the terminal\u0027s and the browser\u0027s rectangles measured against the screen for bottom:top at 1:2.",
+        "steps": [
+          {
+            "do": "mark",
+            "name": "start"
+          },
+          {
+            "do": "terminal"
+          },
+          {
+            "do": "type",
+            "target": "term",
+            "text": "${run} --harness ${harness} --position bottom:top --ratio 1:2",
+            "enter": true,
+            "ms": 10
+          },
+          {
+            "do": "mark",
+            "name": "typed"
+          },
+          {
+            "do": "session",
+            "seconds": 60
+          },
+          {
+            "do": "skipHarness",
+            "value": false
+          },
+          {
+            "do": "port"
+          },
+          {
+            "do": "placed",
+            "target": "term",
+            "position": "bottom:top",
+            "ratio": "1:2"
+          },
+          {
+            "do": "waitText",
+            "target": "term",
+            "text": "${choices}",
+            "seconds": 45
+          },
+          {
+            "do": "quiet",
+            "target": "term",
+            "quiet": 2,
+            "seconds": 60
+          },
+          {
+            "do": "screenshot"
+          },
+          {
+            "do": "mark",
+            "name": "end"
+          }
+        ],
+        "gifs": [
+          {
+            "name": "types",
+            "from": "start",
+            "to": "typed",
+            "pad": 1
+          },
+          {
+            "name": "placed",
+            "from": "typed",
+            "to": "end",
+            "pad": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "T7",
+      "group": "terminal",
+      "from": "launcher",
+      "base": {
+        "row": "19",
+        "media": "07",
+        "page": "19-position-top-bottom.md",
+        "title": "Layout: terminal above, browser below",
+        "task": "\u0060--position top:bottom --ratio 1:4\u0060 places the terminal and the browser with the terminal at the top and the browser below it, in the ratio 1:4.",
+        "what": "The person gives the layout on the command line. The terminal and the shared browser are placed with the terminal at the top and the browser below it, in the ratio 1:4, and the list of choices appears in the terminal.",
+        "who": "Anyone who wants the terminal and the browser laid out differently from the default.",
+        "cost": "None: the launcher only places two windows.",
+        "verify": [
+          "Run \u0060dotnet run csharp/Tools/ArshuLauncher/runArshuLauncher.cs -- --harness \u003Cclaude|codex|pi\u003E --position top:bottom --ratio 1:4\u0060 in a terminal opened in the clone.",
+          "Expect the terminal and the browser with the terminal at the top and the browser below it, in the ratio 1:4.",
+          "Expect the list of choices in the terminal; a terminal one fifth of the screen high shows only its last lines, which end with \u0022an option above, or describe what you would like to work on\u0022."
+        ],
+        "mustNot": "The two windows do not overlap; the launcher does not fall back to the default layout.",
+        "automated": "runToolsLocal \u0060--tool launcher --variant published --scenario T7\u0060: the terminal\u0027s and the browser\u0027s rectangles measured against the screen for top:bottom at 1:4. For codex the choices are read from codex\u0027s own transcript (its picker call and answer): in a five-row window codex draws only its composer and footer, so its terminal cannot show them; the placement is measured the same way for every agent.",
+        "steps": [
+          {
+            "do": "mark",
+            "name": "start"
+          },
+          {
+            "do": "terminal"
+          },
+          {
+            "do": "type",
+            "target": "term",
+            "text": "${run} --harness ${harness} --position top:bottom --ratio 1:4",
+            "enter": true,
+            "ms": 10
+          },
+          {
+            "do": "mark",
+            "name": "typed"
+          },
+          {
+            "do": "session",
+            "seconds": 60
+          },
+          {
+            "do": "skipHarness",
+            "value": false
+          },
+          {
+            "do": "port"
+          },
+          {
+            "do": "placed",
+            "target": "term",
+            "position": "top:bottom",
+            "ratio": "1:4"
+          },
+          {
+            "do": "waitText",
+            "target": "term",
+            "text": "${choices}|describe|would you like",
+            "transcript": "codex",
+            "seconds": 45
+          },
+          {
+            "do": "quiet",
+            "target": "term",
+            "quiet": 2,
+            "seconds": 60
+          },
+          {
+            "do": "screenshot"
+          },
+          {
+            "do": "mark",
+            "name": "end"
+          }
+        ],
+        "gifs": [
+          {
+            "name": "types",
+            "from": "start",
+            "to": "typed",
+            "pad": 1
+          },
+          {
+            "name": "placed",
+            "from": "typed",
+            "to": "end",
+            "pad": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "T8",
+      "group": "terminal",
+      "from": "launcher",
+      "base": {
+        "row": "20",
+        "media": "08",
+        "page": "20-group.md",
+        "appNotApplicable": "run inside a harness, the Launcher refuses --skill, --skillargs and --group (they have nothing to start or record) before it reads their values; an app always runs the Launcher inside a harness, so this terminal scenario has no counterpart for it",
+        "title": "A session group: the cost bar names it",
+        "task": "\u0060--group \u0022Sprint 42\u0022\u0060 tracks the launch in that session group; the cost bar names the group.",
+        "what": "The person names a session group on the command line and has the cost bar started. The launch is recorded under that group and the bar names it, so every session of the group is totalled together.",
+        "who": "Anyone who wants the AI cost of several launches added up under one name.",
+        "cost": "None: naming a group costs nothing; the cost bar only reads what the sessions already spent.",
+        "verify": [
+          "Run \u0060dotnet run csharp/Tools/ArshuLauncher/runArshuLauncher.cs -- --harness \u003Cclaude|codex|pi\u003E --group \u0022Sprint 42\u0022 --skill arshu-browser --skillargs \u0022open news.ycombinator.com, start the AI cost bar\u0022\u0060 in a terminal opened in the clone.",
+          "Expect Hacker News to load in the shared browser window.",
+          "Expect the cost bar at the bottom of the page to name the group \u0060Sprint 42\u0060; the bar re-reads the cost every 60 s, so a launch\u0027s first minute may still show the group of the session before it (\u0060Default\u0060)."
+        ],
+        "mustNot": "The group name is not saved: the next launch without --group is tracked in Default.",
+        "automated": "runToolsLocal \u0060--tool launcher --variant published --scenario T8\u0060: the layout, a page, and the cost bar read from the page naming the group \u0060Sprint 42\u0060.",
+        "steps": [
+          {
+            "do": "mark",
+            "name": "start"
+          },
+          {
+            "do": "terminal"
+          },
+          {
+            "do": "type",
+            "target": "term",
+            "text": "${run} --harness ${harness} --group \u0022Sprint 42\u0022 --skill arshu-browser --skillargs \u0022open news.ycombinator.com, start the AI cost bar\u0022",
+            "enter": true,
+            "ms": 10
+          },
+          {
+            "do": "mark",
+            "name": "typed"
+          },
+          {
+            "do": "session",
+            "seconds": 60
+          },
+          {
+            "do": "skipHarness",
+            "value": false
+          },
+          {
+            "do": "port"
+          },
+          {
+            "do": "placed",
+            "target": "term"
+          },
+          {
+            "do": "page",
+            "text": "ycombinator.com",
+            "seconds": 120
+          },
+          {
+            "do": "quiet",
+            "target": "term",
+            "quiet": 3,
+            "seconds": 200
+          },
+          {
+            "do": "pageEval",
+            "name": "the cost bar names the group Sprint 42",
+            "seconds": 90,
+            "text": "(() =\u003E { const b = document.getElementById(\u0027jc-costbar\u0027); return !!b \u0026\u0026 !!b.__c \u0026\u0026 /Group\\s*Sprint 42\\s*\\$\\d\u002B\\.\\d\\d/.test(b.__c.textContent); })()",
+            "diag": "(() =\u003E { const b = document.getElementById(\u0027jc-costbar\u0027); return b \u0026\u0026 b.__c ? b.__c.textContent : \u0027no bar\u0027; })()"
+          },
+          {
+            "do": "screenshot"
+          },
+          {
+            "do": "mark",
+            "name": "end"
+          }
+        ],
+        "gifs": [
+          {
+            "name": "types",
+            "from": "start",
+            "to": "typed",
+            "pad": 1
+          },
+          {
+            "name": "group",
+            "from": "typed",
+            "to": "end",
+            "pad": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "T9",
+      "group": "terminal",
+      "from": "launcher",
+      "base": {
+        "row": "21",
+        "media": "09",
+        "page": "21-usage.md",
+        "title": "Usage: --help",
+        "task": "\u0060--help\u0060 prints the usage and starts nothing.",
+        "what": "The person asks for the usage. The launcher prints the command line, what each option does and where it keeps its settings, and ends without opening a terminal, a browser or a harness.",
+        "who": "Anyone learning the options.",
+        "cost": "None: the launcher stops before it starts anything.",
+        "verify": [
+          "Open a terminal in the clone.",
+          "Run \u0060dotnet run csharp/Tools/ArshuLauncher/runArshuLauncher.cs -- --help\u0060.",
+          "Expect the usage text, starting with \u0060Usage: dotnet run ...runArshuLauncher.cs\u0060."
+        ],
+        "mustNot": "No browser or harness starts.",
+        "automated": "runToolsLocal \u0060--tool launcher --variant published --scenario T9\u0060: the command typed in a plain terminal; the terminal shows the expected text (that nothing starts is read from the screenshot and the film, not asserted).",
+        "steps": [
+          {
+            "do": "mark",
+            "name": "start"
+          },
+          {
+            "do": "terminal"
+          },
+          {
+            "do": "type",
+            "target": "term",
+            "text": "${run} --help",
+            "enter": true,
+            "ms": 10
+          },
+          {
+            "do": "mark",
+            "name": "typed"
+          },
+          {
+            "do": "waitText",
+            "target": "term",
+            "text": "Opens an Arshu Launcher session",
+            "seconds": 60
+          },
+          {
+            "do": "quiet",
+            "target": "term",
+            "quiet": 1,
+            "seconds": 30
+          },
+          {
+            "do": "screenshot"
+          },
+          {
+            "do": "mark",
+            "name": "end"
+          }
+        ],
+        "gifs": [
+          {
+            "name": "types",
+            "from": "start",
+            "to": "typed",
+            "pad": 1
+          },
+          {
+            "name": "output",
+            "from": "typed",
+            "to": "end",
+            "pad": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "T10",
+      "group": "terminal",
+      "from": "launcher",
+      "base": {
+        "row": "22",
+        "media": "10",
+        "page": "22-bad-group.md",
+        "appNotApplicable": "run inside a harness, the Launcher refuses --skill, --skillargs and --group (they have nothing to start or record) before it reads their values; an app always runs the Launcher inside a harness, so this terminal scenario has no counterpart for it",
+        "title": "A bad session group name is refused",
+        "task": "\u0060--group \u0022bad/name\u0022\u0060 is refused with the rule for group names; nothing starts.",
+        "what": "The person gives a group name with a character a group name may not hold (\u0060/\u0060). The launcher says which names are allowed (1-40 ASCII letters, digits, spaces or . _ \u0026 \u002B -) and ends before opening anything.",
+        "who": "Anyone naming a session group.",
+        "cost": "None: the launcher stops before it starts anything.",
+        "verify": [
+          "Open a terminal in the clone.",
+          "Run \u0060dotnet run csharp/Tools/ArshuLauncher/runArshuLauncher.cs -- --harness \u003Cclaude|codex|pi\u003E --group \u0022bad/name\u0022\u0060.",
+          "Expect \u0060Error: --group \u0027bad/name\u0027 is not a session group name: 1-40 ASCII letters, digits, spaces or . _ \u0026 \u002B -.\u0060"
+        ],
+        "mustNot": "Nothing starts and nothing is written to the launch ledger.",
+        "automated": "runToolsLocal \u0060--tool launcher --variant published --scenario T10\u0060: the command typed in a plain terminal; the terminal shows the expected text (that nothing starts is read from the screenshot and the film, not asserted).",
+        "steps": [
+          {
+            "do": "mark",
+            "name": "start"
+          },
+          {
+            "do": "terminal"
+          },
+          {
+            "do": "type",
+            "target": "term",
+            "text": "${run} --harness ${harness} --group \u0022bad/name\u0022",
+            "enter": true,
+            "ms": 10
+          },
+          {
+            "do": "mark",
+            "name": "typed"
+          },
+          {
+            "do": "waitText",
+            "target": "term",
+            "text": "is not a session group name",
+            "seconds": 60
+          },
+          {
+            "do": "quiet",
+            "target": "term",
+            "quiet": 1,
+            "seconds": 30
+          },
+          {
+            "do": "screenshot"
+          },
+          {
+            "do": "mark",
+            "name": "end"
+          }
+        ],
+        "gifs": [
+          {
+            "name": "types",
+            "from": "start",
+            "to": "typed",
+            "pad": 1
+          },
+          {
+            "name": "output",
+            "from": "typed",
+            "to": "end",
+            "pad": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "T11",
+      "group": "terminal",
+      "from": "launcher",
+      "base": {
+        "row": "23",
+        "media": "11",
+        "page": "23-unknown-argument.md",
+        "title": "An unknown option is refused",
+        "task": "\u0060--bogus\u0060 is refused by name and the usage follows; nothing starts.",
+        "what": "The person mistypes an option. The launcher names the argument it does not know, prints the usage, and ends before opening anything.",
+        "who": "Anyone who mistypes an option.",
+        "cost": "None: the launcher stops before it starts anything.",
+        "verify": [
+          "Open a terminal in the clone.",
+          "Run \u0060dotnet run csharp/Tools/ArshuLauncher/runArshuLauncher.cs -- --bogus\u0060.",
+          "Expect \u0060Error: unknown argument \u0027--bogus\u0027.\u0060 followed by the usage."
+        ],
+        "mustNot": "Nothing starts; the unknown option is not ignored.",
+        "automated": "runToolsLocal \u0060--tool launcher --variant published --scenario T11\u0060: the command typed in a plain terminal; the terminal shows the expected text (that nothing starts is read from the screenshot and the film, not asserted).",
+        "steps": [
+          {
+            "do": "mark",
+            "name": "start"
+          },
+          {
+            "do": "terminal"
+          },
+          {
+            "do": "type",
+            "target": "term",
+            "text": "${run} --bogus",
+            "enter": true,
+            "ms": 10
+          },
+          {
+            "do": "mark",
+            "name": "typed"
+          },
+          {
+            "do": "waitText",
+            "target": "term",
+            "text": "unknown argument \u0027--bogus\u0027",
+            "seconds": 60
+          },
+          {
+            "do": "quiet",
+            "target": "term",
+            "quiet": 1,
+            "seconds": 30
+          },
+          {
+            "do": "screenshot"
+          },
+          {
+            "do": "mark",
+            "name": "end"
+          }
+        ],
+        "gifs": [
+          {
+            "name": "types",
+            "from": "start",
+            "to": "typed",
+            "pad": 1
+          },
+          {
+            "name": "output",
+            "from": "typed",
+            "to": "end",
+            "pad": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "T12",
+      "group": "terminal",
+      "from": "launcher",
+      "base": {
+        "row": "24",
+        "media": "12",
+        "page": "24-skill-no-value.md",
+        "title": "--skill without a name is refused",
+        "task": "\u0060--skill\u0060 with no name is refused and the usage follows; nothing starts.",
+        "what": "The person gives \u0060--skill\u0060 and forgets the skill\u0027s name. The launcher says \u0060--skill\u0060 needs a value, prints the usage and ends before opening anything.",
+        "who": "Anyone starting a skill from the command line.",
+        "cost": "None: the launcher stops before it starts anything.",
+        "verify": [
+          "Open a terminal in the clone.",
+          "Run \u0060dotnet run csharp/Tools/ArshuLauncher/runArshuLauncher.cs -- --skill\u0060.",
+          "Expect \u0060Error: --skill needs a value.\u0060 followed by the usage."
+        ],
+        "mustNot": "Nothing starts; no skill is chosen for the person.",
+        "automated": "runToolsLocal \u0060--tool launcher --variant published --scenario T12\u0060: the command typed in a plain terminal; the terminal shows the expected text (that nothing starts is read from the screenshot and the film, not asserted).",
+        "steps": [
+          {
+            "do": "mark",
+            "name": "start"
+          },
+          {
+            "do": "terminal"
+          },
+          {
+            "do": "type",
+            "target": "term",
+            "text": "${run} --skill",
+            "enter": true,
+            "ms": 10
+          },
+          {
+            "do": "mark",
+            "name": "typed"
+          },
+          {
+            "do": "waitText",
+            "target": "term",
+            "text": "--skill needs a value",
+            "seconds": 60
+          },
+          {
+            "do": "quiet",
+            "target": "term",
+            "quiet": 1,
+            "seconds": 30
+          },
+          {
+            "do": "screenshot"
+          },
+          {
+            "do": "mark",
+            "name": "end"
+          }
+        ],
+        "gifs": [
+          {
+            "name": "types",
+            "from": "start",
+            "to": "typed",
+            "pad": 1
+          },
+          {
+            "name": "output",
+            "from": "typed",
+            "to": "end",
+            "pad": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "T13",
+      "group": "terminal",
+      "from": "launcher",
+      "base": {
+        "row": "25",
+        "media": "13",
+        "page": "25-doctor-harness.md",
+        "title": "The doctor for one harness",
+        "task": "\u0060--doctor --harness \u003Charness\u003E\u0060 checks that harness and the rest, and opens no window.",
+        "what": "The person asks the doctor about one harness. It lists each prerequisite as \u0060[ok]\u0060, \u0060[missing]\u0060 or \u0060[optional]\u0060, names the harness\u0027s skills folder, and ends without opening a terminal, a browser or a harness.",
+        "who": "Anyone setting the launcher up or troubleshooting it.",
+        "cost": "None: the launcher stops before it starts anything.",
+        "verify": [
+          "Open a terminal in the clone.",
+          "Run \u0060dotnet run csharp/Tools/ArshuLauncher/runArshuLauncher.cs -- --doctor --harness \u003Cclaude|codex|pi\u003E\u0060.",
+          "Expect a list of \u0060[ok]\u0060 lines, among them \u0060\u003Charness\u003E on PATH\u0060."
+        ],
+        "mustNot": "No window opens; nothing is installed.",
+        "automated": "runToolsLocal \u0060--tool launcher --variant published --scenario T13\u0060: the command typed in a plain terminal; the terminal shows the expected text (that nothing starts is read from the screenshot and the film, not asserted).",
+        "steps": [
+          {
+            "do": "mark",
+            "name": "start"
+          },
+          {
+            "do": "terminal"
+          },
+          {
+            "do": "type",
+            "target": "term",
+            "text": "${run} --doctor --harness ${harness}",
+            "enter": true,
+            "ms": 10
+          },
+          {
+            "do": "mark",
+            "name": "typed"
+          },
+          {
+            "do": "waitText",
+            "target": "term",
+            "text": "${harness} on PATH",
+            "seconds": 60
+          },
+          {
+            "do": "quiet",
+            "target": "term",
+            "quiet": 1,
+            "seconds": 30
+          },
+          {
+            "do": "screenshot"
+          },
+          {
+            "do": "mark",
+            "name": "end"
+          }
+        ],
+        "gifs": [
+          {
+            "name": "types",
+            "from": "start",
+            "to": "typed",
+            "pad": 1
+          },
+          {
+            "name": "output",
+            "from": "typed",
+            "to": "end",
+            "pad": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "H2",
+      "group": "harness",
+      "from": "launcher",
+      "base": {
+        "row": "26",
+        "media": "14",
+        "page": "26-harness-inside-harness.md",
+        "title": "Another harness named inside a harness",
+        "task": "Inside a harness, \u0060--harness \u003Cother\u003E\u0060 starts that other harness in a terminal of its own, placed beside the shared browser; the harness the person is in stays where it is.",
+        "what": "A person runs a harness (claude, codex or pi) and asks it to run the launcher with \u0060--harness\u0060 naming a different harness. The launcher does not take over the terminal the person is in: it opens a terminal of its own, starts the named harness there, places it on the left and opens the shared browser on the right.",
+        "who": "Anyone who wants a second harness (for example codex beside the claude they are using) on the same shared browser.",
+        "cost": "The named harness\u0027s own usage; the launcher costs nothing.",
+        "verify": [
+          "Open a terminal in the ArshuLauncher clone and type \u0060claude\u0060 (or \u0060codex\u0060, \u0060pi\u0060); wait for the harness screen.",
+          "Ask it: \u0060Run dotnet run csharp/Tools/ArshuLauncher/runArshuLauncher.cs -- --harness \u003Canother harness\u003E from this folder\u0060.",
+          "Expect a new terminal running the other harness on the left and the browser on the right; the terminal you were in is unchanged."
+        ],
+        "mustNot": "The harness you are in being replaced or moved; no browser opening.",
+        "automated": "runToolsLocal \u0060--tool launcher --variant published --scenario H2\u0060: the session file says skipHarness false, the DevTools port answers, a terminal of its own opens and shows the other harness\u0027s screen, it and the browser are placed left:right, and the AI cost bar is shown with a Session and a Group value (the unchanged first terminal is read from the film, not asserted).",
+        "steps": [
+          {
+            "do": "mark",
+            "name": "start"
+          },
+          {
+            "do": "terminal"
+          },
+          {
+            "do": "type",
+            "target": "term",
+            "text": "${harness}",
+            "enter": true,
+            "ms": 30
+          },
+          {
+            "do": "waitUp",
+            "seconds": 60
+          },
+          {
+            "do": "mark",
+            "name": "up"
+          },
+          {
+            "do": "type",
+            "target": "term",
+            "text": "Run ${run} --harness ${other} from this folder",
+            "enter": true,
+            "ms": 10
+          },
+          {
+            "do": "mark",
+            "name": "instructed"
+          },
+          {
+            "do": "session",
+            "seconds": 90
+          },
+          {
+            "do": "skipHarness",
+            "value": false
+          },
+          {
+            "do": "port"
+          },
+          {
+            "do": "waitNewTerminal",
+            "seconds": 60
+          },
+          {
+            "do": "waitText",
+            "target": "term",
+            "text": "${otherReady}",
+            "seconds": 60
+          },
+          {
+            "do": "placed",
+            "target": "term"
+          },
+          {
+            "do": "settle",
+            "target": "term",
+            "quiet": 3,
+            "seconds": 12
+          },
+          {
+            "do": "pageEval",
+            "name": "the AI cost bar is shown on screen with a Session and a Group value (0.00 is fine)",
+            "text": "(()=\u003E{const b=document.getElementById(\u0027jc-costbar\u0027);if(!(b\u0026\u0026b.__bar\u0026\u0026b.__c))return false;const r=b.__bar.getBoundingClientRect();return r.width\u003E0\u0026\u0026r.height\u003E0\u0026\u0026/^AI cost:\\s*Session\\s*\\$\\d\u002B\\.\\d\\d\\*?\\s*\\|\\s*Group .\u002B\\$\\d\u002B\\.\\d\\d\\*?$/.test(b.__c.textContent.trim())})()",
+            "seconds": 60,
+            "diag": "(()=\u003E{const b=document.getElementById(\u0027jc-costbar\u0027);if(!b)return \u0027no #jc-costbar element in the page\u0027;const r=b.__bar?b.__bar.getBoundingClientRect():null;return \u0027bar text: \u0027\u002B(b.__c?b.__c.textContent:b.textContent)\u002B\u0027; size \u0027\u002B(r?Math.round(r.width)\u002B\u0027x\u0027\u002BMath.round(r.height):\u0027no bar element\u0027)})()"
+          },
+          {
+            "do": "drawn"
+          },
+          {
+            "do": "screenshot"
+          },
+          {
+            "do": "mark",
+            "name": "end"
+          }
+        ],
+        "gifs": [
+          {
+            "name": "types",
+            "from": "start",
+            "to": "up",
+            "pad": 1
+          },
+          {
+            "name": "instruction",
+            "from": "up",
+            "to": "instructed",
+            "pad": 2
+          },
+          {
+            "name": "placed",
+            "from": "instructed",
+            "to": "end",
+            "pad": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "H3",
+      "group": "desktop",
+      "from": "launcher",
+      "base": {
+        "row": "27",
+        "media": "15",
+        "page": "27-skill-inside-harness.md",
+        "title": "A skill named inside a harness is refused",
+        "task": "Inside a harness, \u0060--skill\u0060 (and \u0060--skillargs\u0060, \u0060--group\u0060) has nothing to start or record: the launcher says so and opens nothing.",
+        "what": "A person asks the harness they are in to run the launcher with \u0060--skill\u0060. The launcher refuses with \u0060Error: this runs inside \u003Charness\u003E, which is the session\u0027s harness, so --skill, --skillargs and --group have nothing to start or record; load the skill here, or pass --newterminal for a terminal of its own.\u0060 and opens no browser.",
+        "who": "Anyone who expects \u0060--skill\u0060 to start a skill inside a running harness.",
+        "cost": "None: the launcher stops before it opens anything.",
+        "verify": [
+          "Open a terminal in the ArshuLauncher clone and type \u0060claude\u0060 (or \u0060codex\u0060, \u0060pi\u0060); wait for the harness screen.",
+          "Ask it: \u0060Run dotnet run csharp/Tools/ArshuLauncher/runArshuLauncher.cs -- --skill arshu-browser and reply with its exact output, word for word, in a code block\u0060.",
+          "Expect the error above, and no browser window."
+        ],
+        "mustNot": "A browser or a second terminal opening; the skill being loaded silently.",
+        "automated": "runToolsLocal \u0060--tool launcher --variant published --scenario H3\u0060: the harness\u0027s terminal shows \u0027nothing to start\u0027 (the published launcher goes on \u0027or record\u0027; the AST launcher keeps --group, so its message does not name it) and the DevTools port does not answer.",
+        "steps": [
+          {
+            "do": "mark",
+            "name": "start"
+          },
+          {
+            "do": "terminal"
+          },
+          {
+            "do": "type",
+            "target": "term",
+            "text": "${harness}",
+            "enter": true,
+            "ms": 30
+          },
+          {
+            "do": "waitUp",
+            "seconds": 60
+          },
+          {
+            "do": "mark",
+            "name": "up"
+          },
+          {
+            "do": "type",
+            "target": "term",
+            "text": "Run ${run} --skill arshu-browser and reply with its exact output, word for word, in a code block",
+            "enter": true,
+            "ms": 10
+          },
+          {
+            "do": "mark",
+            "name": "instructed"
+          },
+          {
+            "do": "waitText",
+            "target": "term",
+            "text": "nothing to start",
+            "seconds": 120
+          },
+          {
+            "do": "noPort"
+          },
+          {
+            "do": "quiet",
+            "target": "term",
+            "quiet": 3,
+            "seconds": 120
+          },
+          {
+            "do": "screenshot"
+          },
+          {
+            "do": "mark",
+            "name": "end"
+          }
+        ],
+        "gifs": [
+          {
+            "name": "types",
+            "from": "start",
+            "to": "up",
+            "pad": 1
+          },
+          {
+            "name": "instruction",
+            "from": "up",
+            "to": "instructed",
+            "pad": 2
+          },
+          {
+            "name": "refused",
+            "from": "instructed",
+            "to": "end",
+            "pad": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "C1",
+      "group": "cost",
+      "from": "launcher",
+      "base": {
+        "row": "29",
+        "media": "cost",
+        "page": "29-cost-bar.md",
+        "title": "The cost bar is in the browser and names the group",
+        "task": "The Arshu cost bar shows the session\u0027s AI cost and its group at the foot of the shared browser.",
+        "what": "Once the browser is up, the bar reads \u0027AI cost: Session $x.xx | Group \u003Cname\u003E $y.yy\u0027 with the text keeping only its own 14 px from the right edge (no panel runs).",
+        "who": "Everyone who starts an Arshu session.",
+        "cost": "The harness\u0027s own turns; the browser, the endpoint and the panel cost nothing.",
+        "verify": [
+          "Start the session, look at the foot of the browser."
+        ],
+        "mustNot": "\u0027unavailable\u0027, or the text shifted away from the edge with no panel.",
+        "automated": "runToolsLocal \u0060--group cost --scenario C1\u0060: the bar\u0027s text read in the page, the right padding 14 px.",
+        "steps": [
+          {
+            "do": "mark",
+            "name": "start"
+          },
+          {
+            "do": "terminal"
+          },
+          {
+            "do": "type",
+            "target": "term",
+            "text": "${run} --harness ${harness}",
+            "enter": true,
+            "ms": 10
+          },
+          {
+            "do": "mark",
+            "name": "typed"
+          },
+          {
+            "do": "session",
+            "seconds": 120
+          },
+          {
+            "do": "skipHarness",
+            "value": false
+          },
+          {
+            "do": "port"
+          },
+          {
+            "do": "placed",
+            "target": "term"
+          },
+          {
+            "do": "waitText",
+            "target": "term",
+            "text": "${choices}",
+            "seconds": 120
+          },
+          {
+            "do": "quiet",
+            "target": "term",
+            "quiet": 5,
+            "seconds": 60
+          },
+          {
+            "do": "pageEval",
+            "name": "the cost bar shows a Session figure",
+            "seconds": 90,
+            "text": "(() =\u003E { const b = document.getElementById(\u0027jc-costbar\u0027); return !!b \u0026\u0026 b.__c \u0026\u0026 /AI cost:\\s*Session\\s*\\$\\d\u002B\\.\\d\\d/.test(b.__c.textContent) \u0026\u0026 !/unavailable/.test(b.__c.textContent); })()",
+            "diag": "(() =\u003E { const b = document.getElementById(\u0027jc-costbar\u0027); return b \u0026\u0026 b.__c ? b.__c.textContent : \u0027no bar\u0027; })()"
+          },
+          {
+            "do": "costPadding",
+            "text": "14",
+            "seconds": 10
+          },
+          {
+            "do": "screenshot"
+          },
+          {
+            "do": "mark",
+            "name": "end"
+          }
+        ],
+        "gifs": []
+      }
+    },
+    {
+      "id": "N1",
+      "group": "desktop",
+      "from": "launcher",
+      "base": {
+        "row": "28",
+        "media": "16",
+        "page": "28-newterminal.md",
+        "title": "--newterminal opens a terminal of its own",
+        "task": "\u0060--newterminal\u0060 runs the harness in a terminal of its own and leaves the plain terminal where it is.",
+        "what": "From a plain terminal, with --newterminal the tool opens a second terminal for the harness beside the browser; the plain terminal stays.",
+        "who": "Everyone who starts an Arshu session.",
+        "cost": "The harness\u0027s own turns; the browser, the endpoint and the panel cost nothing.",
+        "verify": [
+          "Run the tool with --newterminal."
+        ],
+        "mustNot": "The harness starting in the plain terminal.",
+        "automated": "runToolsLocal \u0060--tool launcher --variant ast --scenario N1\u0060: session file, a new terminal showing the harness\u0027s screen, placement of that terminal, both drawn.",
+        "steps": [
+          {
+            "do": "mark",
+            "name": "start"
+          },
+          {
+            "do": "terminal"
+          },
+          {
+            "do": "type",
+            "target": "term",
+            "text": "${run} --harness ${harness} --newterminal",
+            "enter": true,
+            "ms": 10
+          },
+          {
+            "do": "mark",
+            "name": "typed"
+          },
+          {
+            "do": "session",
+            "seconds": 120
+          },
+          {
+            "do": "skipHarness",
+            "value": false
+          },
+          {
+            "do": "port"
+          },
+          {
+            "do": "waitNewTerminal",
+            "seconds": 60
+          },
+          {
+            "do": "waitText",
+            "target": "term",
+            "text": "${ready}",
+            "seconds": 90
+          },
+          {
+            "do": "placed",
+            "target": "term"
+          },
+          {
+            "do": "settle",
+            "target": "term",
+            "quiet": 3,
+            "seconds": 12
+          },
+          {
+            "do": "drawn"
+          },
+          {
+            "do": "screenshot"
+          },
+          {
+            "do": "mark",
+            "name": "end"
+          }
+        ],
+        "gifs": []
+      }
+    }
+  ],
+  "outside": [],
+  "variantOnly": {}
+}

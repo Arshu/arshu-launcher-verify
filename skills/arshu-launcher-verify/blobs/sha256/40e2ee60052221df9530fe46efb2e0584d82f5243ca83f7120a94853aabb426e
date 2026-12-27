@@ -1,0 +1,42 @@
+{
+  "note": "The page is built from this file and from the runner's own groups (--list-options: CI/Scenarios.json). There is one tool, the published Launcher, run in place in the folder this page is started from (the repository the runner sits in); that folder is the launch path. A run is always --group --scenario --harness --folder; --tool and --variant are the runner's own fixed values. advanced lists the options the Advanced box offers, with their labels.",
+  "default": {
+    "tool": "Launcher",
+    "variant": "published"
+  },
+  "tools": [
+    {
+      "name": "Launcher",
+      "variants": [
+        {
+          "id": "published",
+          "label": "Published",
+          "toolPath": "csharp/Tools/ArshuLauncher/runArshuLauncher.cs",
+          "folder": true
+        }
+      ]
+    }
+  ],
+  "advanced": [
+    {
+      "name": "--retry-failed",
+      "label": "Retry failed scenarios",
+      "help": "run a failed scenario again this many times"
+    },
+    {
+      "name": "--stop-after",
+      "label": "Stop after failures",
+      "help": "stop the run after this many failed scenarios"
+    },
+    {
+      "name": "--slowmo",
+      "label": "Slow motion (ms)",
+      "help": "wait this long after every step so a person can watch"
+    },
+    {
+      "name": "--novideo",
+      "label": "No video",
+      "help": "do not record the video of the filmed scenarios"
+    }
+  ]
+}

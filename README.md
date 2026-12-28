@@ -124,7 +124,7 @@ signed in.
 
 - **Active Browsing** — [arshu-hackernews](https://github.com/Arshu/arshu-hackernews): browse a site together; the page gets
   new options as you read.
-- **Active Learning** — [local-ai-learning](https://github.com/Arshu/LocalAI): a hands-on lesson the assistant
+- **Active Learning** — [local-ai-learning](https://github.com/Arshu/arshu-local-ai): a hands-on lesson the assistant
   teaches and checks on your own machine.
 
 <!-- contributing:start v=1 ai -->

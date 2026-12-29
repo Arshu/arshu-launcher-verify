@@ -2,42 +2,34 @@
 
 <!-- disclaimer:start v=2 ai -->
 > [!WARNING]
-> **Fully vibe engineered and verified.** This software was written entirely with an AI coding assistant, Claude, and verified in two ways. [Behaviour Verification](https://launcher.arshucs.com/Verification/behaviour-report.html) is the screen recordings made with the [C# Launcher](https://launcher.arshucs.com), listed in the Verification Index, and the tests that apply. [Structure Verification](https://launcher.arshucs.com/Verification/structure-report.html) is the shape, proof and function shape checks against a backing Lean4 implementation. It comes with no warranty (see the [0BSD License](https://launcher.arshucs.com/license.html)): use it at your own risk.
+> **Fully vibe engineered and verified.** Written entirely with an AI coding assistant (Claude) and checked by [behaviour](https://launcher.arshucs.com/Verification/behaviour-report.html) and [structure](https://launcher.arshucs.com/Verification/structure-report.html) verification. No warranty ([0BSD](https://launcher.arshucs.com/license.html)): use at your own risk.
 >
 > **Verification index:** [Verification/README.md](Verification/README.md) lists what was verified; its screen recordings are being re-made.
 >
-> **Working today, not perfect.** Verified here means it passed the checks we wrote, on the dates shown. A requirement or a check may be missing or wrong, so the honest claim is that it works as far as we know today; it will improve as issues are found. Read the [verification report](https://launcher.arshucs.com/Verification/verification-report.html).
->
-> **Contributing:** code contributions are not accepted; see [Contributing](#contributing).
+> **Working today, not perfect.** Verified means it passed our checks on the dates shown; a check may be missing or wrong. [Verification report](https://launcher.arshucs.com/Verification/verification-report.html).
 <!-- disclaimer:end -->
 
-**Run test scenarios with your AI assistant and watch every step live, in real windows on your own desktop.** This is the
-Active Testing example skill for [Arshu Launcher](https://github.com/Arshu/ArshuLauncher), which opens a terminal
-(Claude Code, Codex or pi, or the Claude or Codex desktop app) and a shared browser side by side.
+**Run test scenarios with your AI assistant and watch every step in real windows.** The Active Testing example for [Arshu Launcher](https://github.com/Arshu/ArshuLauncher).
 
 **Website**: [launcherverify.arshucs.com](https://launcherverify.arshucs.com/), with what the skill does and how to get it.
 
 **Verification index**: [of the skill itself](Verification/arshu-launcher-verify.md), and [of what it verified](Verification/README.md); the recordings are being re-made.
 
-> **This repository is a showcase.** The skill and its scripts are not published here:
-> [ask for them by email](mailto:srid68@gmail.com?subject=arshu-launcher-verify%20access).
+> **This repository is a showcase.** The skill and its scripts are shared on request: see [Get the skill](#get-the-skill).
 
 ## What the skill is for
 
-A launcher that moves windows, starts assistants and drives a browser cannot be checked by unit tests alone: the result is
-what you see on the desktop. This skill types each scenario into real terminals, measures the end state (the session file,
-the DevTools port, the window positions, what each window shows) and keeps the recording as proof. You choose, the
-assistant runs and reports, and neither of you has to take a pass on trust.
+Unit tests cannot check a launcher that moves windows and drives a browser. This skill runs each scenario in real terminals, measures the end state (session file, DevTools port, window positions) and keeps a recording.
 
 ## See it run
 
 ![A recording of the desktop: a terminal and the shared browser are placed side by side and the assistant starts](assets/verify-page.gif)
 
-*Arshu Launcher starting: the terminal moves aside, the assistant starts in it and the shared browser opens beside it. The skill's walkthrough records this itself. (9 s, 300 KB)*
+*The terminal moves aside, the assistant starts and the shared browser opens beside it.*
 
 ### 1. Open the test page
 
-The assistant starts a small local server and opens its page in the shared browser. The page builds the runner's command line from the runner's own option list, so it cannot offer an option the runner does not take.
+The assistant starts a local server and opens its page, which offers only the options the runner takes.
 
 
 ### 2. Choose what to test
@@ -57,7 +49,7 @@ Each scenario opens real terminals and a browser on your desktop. The run page f
 
 ### 5. Read the results
 
-PASS, FAIL and NOT RUN per scenario, the time taken, screenshots and the live steps. NOT RUN (a harness missing or not signed in) is never counted as a pass.
+PASS, FAIL or NOT RUN per scenario, with time, screenshots and steps. NOT RUN (assistant missing or signed out) is never a pass.
 
 
 ### 6. Replay the recording
@@ -102,17 +94,11 @@ The runs table keeps each run, with **Re-run** for its failed and unfinished sce
 
 ## Latest result
 
-The scenarios were run again on 20 and 21 December 2026, on Windows, in Claude Code, Claude Desktop, Codex, Codex Desktop and pi.
-Their pages and recordings are in the [verification index](Verification/README.md): a scenario lists an assistant only when every
-step passed. Some scenarios do not apply to the two desktop apps.
-
-Arshu Launcher's own [verification index](https://github.com/Arshu/ArshuLauncher/blob/main/Verification/README.md) covers
-the launcher's own reports.
+Run on Windows on 20 and 21 December 2026 in Claude Code, Claude Desktop, Codex, Codex Desktop and pi; see the [verification index](Verification/README.md). A scenario lists an assistant only when every step passed.
 
 ## What the skill does not do
 
-It tests the published Launcher on this machine only, one run at a time. It does not test other tools or other machines,
-never changes the launcher or the runner to make a scenario pass, and publishes nothing by itself.
+It tests only the published Launcher on your machine, never changes the launcher or runner to pass a scenario, and publishes nothing.
 
 ## Get the skill
 
@@ -120,28 +106,17 @@ never changes the launcher or the runner to make a scenario pass, and publishes 
 what you would like to test. It needs Arshu Launcher, .NET 10, Node.js 20+ and at least one of Claude Code, Codex or pi,
 signed in.
 
-## The other two examples
+## The other examples
 
-- **Active Browsing** — [arshu-hackernews](https://github.com/Arshu/arshu-hackernews): browse a site together; the page gets
-  new options as you read.
-- **Active Learning** — [arshu-local-ai](https://github.com/Arshu/arshu-local-ai): a hands-on lesson the assistant
-  teaches and checks on your own machine.
+- **Active Browsing**: [arshu-hackernews](https://github.com/Arshu/arshu-hackernews)
+- **Active Learning**: [Local AI Learning](https://github.com/Arshu/arshu-local-ai) and [Edge AI Learning](https://github.com/Arshu/arshu-edge-ai)
 
 <!-- contributing:start v=1 ai -->
 ## Contributing
 
-This is a free and open source project under the [0BSD License](LICENSE). You are free to use, share and change it, even in a paid service.
+Free and open source under the [0BSD License](LICENSE).
 
-**Code contributions are not accepted.** Only the maintainer changes this repository.
-
-If you want to change something:
-
-1. **Fork** the repository and make the change in your fork.
-2. Open an issue in this repository with a link to your fork, so others can find it. You can also use an issue to suggest a feature or report a problem.
-
-Your fork may be used as a reference when the maintainer works on the issue (you will be credited in the release notes), but it will not be merged as it is. Contributions written by an LLM without your own review are not welcome.
-
-Issues for bug fixes and fine-tuning are handled when time is available, so please be patient.
+**Code contributions are not accepted.** To suggest a change, fork the repository and open an issue with a link to your fork; report problems and ideas there too. A fork may be used as a reference (you are credited in the release notes) but is not merged. Unreviewed LLM-written contributions are not welcome. Issues are handled when time is available.
 <!-- contributing:end -->
 
 ## License

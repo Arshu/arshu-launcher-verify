@@ -26,7 +26,6 @@
   code { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-size: .9em; background: var(--code); padding: .1em .35em; border-radius: 5px; }
   .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
   header { padding: 56px 0 28px; }
-  .kicker { text-transform: uppercase; letter-spacing: .08em; font-size: 13px; font-weight: 600; color: var(--accent); margin: 0 0 8px; }
   h1 { font-size: clamp(30px, 4.6vw, 46px); line-height: 1.15; margin: 0 0 14px; text-wrap: balance; }
   .lead { font-size: 19px; color: var(--muted); max-width: 46em; margin: 0 0 24px; }
   .row { display: flex; flex-wrap: wrap; gap: 12px; }
@@ -68,16 +67,9 @@
 </style>
 </head>
 <body>
-<div role="note" style="max-width:52rem;margin:16px auto;padding:12px 16px;border:1px solid #d9a400;border-left-width:6px;border-radius:8px"><!-- disclaimer:start v=2 base=https://github.com/Arshu/arshu-launcher-verify/blob/main/ -->
-<p><strong>Fully vibe engineered and verified.</strong> This software was written entirely with an AI coding assistant, Claude, and verified in two ways. <a href="https://launcher.arshucs.com/Verification/behaviour-report.html">Behaviour Verification</a> is the screen recordings made with the <a href="https://launcher.arshucs.com">C# Launcher</a>, listed in the Verification Index, and the tests that apply. <a href="https://launcher.arshucs.com/Verification/structure-report.html">Structure Verification</a> is the shape, proof and function shape checks against a backing Lean4 implementation. It comes with no warranty (see the <a href="https://launcher.arshucs.com/license.html">0BSD License</a>): use it at your own risk.</p>
-<p><strong>Verification index:</strong> <a href="https://github.com/Arshu/arshu-launcher-verify/blob/main/Verification/README.md">Verification/README.md</a> lists what was verified; its screen recordings are being re-made.</p>
-<p><strong>Working today, not perfect.</strong> Verified here means it passed the checks we wrote, on the dates shown. A requirement or a check may be missing or wrong, so the honest claim is that it works as far as we know today; it will improve as issues are found. Read the <a href="https://launcher.arshucs.com/Verification/verification-report.html">verification report</a>.</p>
-<p><strong>Contributing:</strong> code contributions are not accepted; see <a href="#contributing">Contributing</a>.</p>
-<!-- disclaimer:end --></div>
 <header class="wrap">
-  <p class="kicker">Active Testing &middot; a skill for Arshu Launcher</p>
   <h1>Test on your own desktop, and watch every step</h1>
-  <p class="lead">Ask your AI assistant to verify Arshu Launcher. It opens a test page in a browser you share, you choose the scenarios and press Run, and you watch them happen in real windows.</p>
+  <p class="lead">Your assistant opens a test page in a shared browser; you choose scenarios, press Run and watch them in real windows.</p>
   <div class="row">
     <a class="btn" href="#get-it">Get the skill</a>
     <a class="btn alt" href="#see-it-run">See it run</a>
@@ -89,18 +81,15 @@
   <section>
     <h2>Why use it</h2>
     <div class="cards">
-      <div class="card"><h3>You see what happened</h3><p>A launcher that moves windows, starts assistants and drives a browser cannot be checked by unit tests alone. Each scenario runs in real windows on your desktop.</p></div>
+      <div class="card"><h3>You see what happened</h3><p>Unit tests cannot check window layout or a driven browser, so each scenario runs in real windows.</p></div>
       <div class="card"><h3>Measured, not assumed</h3><p>The end state is read back: the session file, the DevTools port, the window positions and what each window shows.</p></div>
-      <div class="card"><h3>Proof you can replay</h3><p>A run keeps a recording, screenshots, live steps and a report. NOT RUN is never counted as a pass.</p></div>
-      <div class="card"><h3>You stay in control</h3><p>The assistant opens the test page and fills in your choices. You press Run, not the assistant.</p></div>
-      <div class="card"><h3>Choose your scope</h3><p>Pick the assistants, then groups or single scenarios. Retry the failed ones, stop after failures or slow it down.</p></div>
       <div class="card"><h3>Nothing published by itself</h3><p>It tests the published Launcher on your own machine, one run at a time, and never changes the launcher or the runner to make a scenario pass.</p></div>
     </div>
   </section>
 
   <section id="see-it-run">
     <h2>See it run</h2>
-    <p class="note">Arshu Launcher starting: the terminal moves aside, the assistant starts in it and the shared browser opens beside it. The skill's walkthrough records this itself. (9 s, 300 KB)</p>
+    <p class="note">The terminal moves aside, the assistant starts and the shared browser opens beside it.</p>
     <p><img src="assets/verify-page.gif" alt="A recording of the desktop: a terminal and the shared browser are placed side by side and the assistant starts" style="display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)" loading="lazy"></p>
   </section>
 
@@ -119,7 +108,7 @@
 
   <section>
     <h2>What a run checks</h2>
-    <p class="note">18 scenarios, each run once for every assistant you tick. What has been run, and when, is in the <a href="https://github.com/Arshu/arshu-launcher-verify/blob/main/Verification/README.md">Verification index</a>. The recorded runs so far are on Windows.</p>
+    <p class="note">18 scenarios per ticked assistant. Results, so far on Windows, are in the <a href="https://github.com/Arshu/arshu-launcher-verify/blob/main/Verification/README.md">Verification index</a>.</p>
     <div class="scroll"><table>
       <tr><th>Scenario</th><th>Group</th><th>What it verifies</th></tr>
       <tr><td>H1, H2</td><td>harness</td><td>Started from inside an assistant, and naming another one from inside it</td></tr>
@@ -150,25 +139,22 @@
     <h2>Part of Arshu Launcher</h2>
     <p class="note"><a href="https://launcher.arshucs.com">Arshu Launcher</a> opens your assistant next to a browser you share. This skill is its <strong>Active Testing</strong> example.</p>
     <div class="cards">
-      <div class="card"><h3>Active Testing</h3><p>Run test scenarios and watch every step live. You are here.</p></div>
-      <div class="card"><h3>Active Learning</h3><p>A hands-on lesson your assistant teaches and checks on your own PC. <a href="https://localai.arshucs.com">Local AI Learning</a></p></div>
+      <div class="card"><h3>Active Learning</h3><p>A hands-on lesson your assistant teaches and checks on your own PC. <a href="https://localai.arshucs.com">Local AI Learning</a>, <a href="https://edgeai.arshucs.com">Edge AI Learning</a></p></div>
       <div class="card"><h3>Active Browsing</h3><p>Browse a site together, with new options on the page as you read. <a href="https://hackernews.arshucs.com">arshu-hackernews</a></p></div>
     </div>
   </section>
 </main>
 
+<div role="note" style="max-width:52rem;margin:16px auto;padding:12px 16px;border:1px solid #d9a400;border-left-width:6px;border-radius:8px"><!-- disclaimer:start v=2 base=https://github.com/Arshu/arshu-launcher-verify/blob/main/ -->
+<p><strong>Fully vibe engineered and verified.</strong> Written entirely with an AI coding assistant (Claude) and checked by <a href="https://launcher.arshucs.com/Verification/behaviour-report.html">behaviour</a> and <a href="https://launcher.arshucs.com/Verification/structure-report.html">structure</a> verification. No warranty (<a href="https://launcher.arshucs.com/license.html">0BSD</a>): use at your own risk.</p>
+<p><strong>Verification index:</strong> <a href="https://github.com/Arshu/arshu-launcher-verify/blob/main/Verification/README.md">Verification/README.md</a> lists what was verified; its screen recordings are being re-made.</p>
+<p><strong>Working today, not perfect.</strong> Verified means it passed our checks on the dates shown; a check may be missing or wrong. <a href="https://launcher.arshucs.com/Verification/verification-report.html">Verification report</a>.</p>
+<!-- disclaimer:end --></div>
 <section id="contributing" class="wrap">
 <!-- contributing:start v=1 base=https://github.com/Arshu/arshu-launcher-verify/blob/main/ -->
 <h2>Contributing</h2>
-<p>This is a free and open source project under the <a href="https://launcher.arshucs.com/license.html">0BSD License</a>. You are free to use, share and change it, even in a paid service.</p>
-<p><strong>Code contributions are not accepted.</strong> Only the maintainer changes this repository.</p>
-<p>If you want to change something:</p>
-<ol>
-<li><strong>Fork</strong> the repository and make the change in your fork.</li>
-<li>Open an issue in this repository with a link to your fork, so others can find it. You can also use an issue to suggest a feature or report a problem.</li>
-</ol>
-<p>Your fork may be used as a reference when the maintainer works on the issue (you will be credited in the release notes), but it will not be merged as it is. Contributions written by an LLM without your own review are not welcome.</p>
-<p>Issues for bug fixes and fine-tuning are handled when time is available, so please be patient.</p>
+<p>Free and open source under the <a href="https://launcher.arshucs.com/license.html">0BSD License</a>.</p>
+<p><strong>Code contributions are not accepted.</strong> To suggest a change, fork the repository and open an issue with a link to your fork; report problems and ideas there too. A fork may be used as a reference (you are credited in the release notes) but is not merged. Unreviewed LLM-written contributions are not welcome. Issues are handled when time is available.</p>
 <!-- contributing:end -->
 </section>
 <footer class="wrap">

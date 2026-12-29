@@ -70,7 +70,7 @@ foreach (string rel in files.Where(f => !f.EndsWith(".gif")))
 string asset = Path.Combine(repo, (string)config["website"]!["gif"]!);
 if (force || !File.Exists(asset) || !Alike(asset, fresh)) { Copy(fresh, asset); }
 var gif = File.ReadAllBytes(asset);
-string caption = $"{config["website"]!["caption"]} ({Seconds(asset)} s, {Mb(gif.Length)})";
+string caption = (string)config["website"]!["caption"]!;
 string alt = (string)config["website"]!["alt"]!;
 string gifPath = Regex.Escape((string)config["website"]!["gif"]!);
 Rewrite(Path.Combine(repo, "index.html"), $@"(src=""{gifPath}"" alt="")[^""]*", m => m.Groups[1].Value + alt);
@@ -131,9 +131,6 @@ static byte[] Output(string file, params string[] arguments)
     if (p.ExitCode != 0) throw new InvalidOperationException($"{file} failed on {arguments[^1]}");
     return bytes.ToArray();
 }
-
-static string Seconds(string path) => Math.Round(double.Parse(Encoding.ASCII.GetString(Output("ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path)).Trim(), CultureInfo.InvariantCulture))
-    .ToString(CultureInfo.InvariantCulture);
 
 // gif compare: the rule of runPublish.json
 bool Alike(string a, string b)

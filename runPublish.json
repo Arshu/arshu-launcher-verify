@@ -7,7 +7,7 @@
   "website": {
     "part": "launcher-claude-01-opens",
     "gif": "assets/verify-page.gif",
-    "caption": "Arshu Launcher starting: the terminal moves aside, the assistant starts in it and the shared browser opens beside it. The skill's walkthrough records this itself.",
+    "caption": "The terminal moves aside, the assistant starts and the shared browser opens beside it.",
     "alt": "A recording of the desktop: a terminal and the shared browser are placed side by side and the assistant starts"
   }
 }
